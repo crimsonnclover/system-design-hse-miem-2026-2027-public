@@ -1,0 +1,10 @@
+{
+  "stage": "baseline-clean",
+  "mode": "hot",
+  "rate": 20,
+  "seconds": 60,
+  "seed": 101,
+  "k6_exit": 0,
+  "invariants_exit": 0,
+  "trace_count": 1071
+}

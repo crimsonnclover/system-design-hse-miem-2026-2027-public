@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 3ddfef336e68eede6089b3b84f6e3b2290cc800b
+Type: cpu
+Time: 2026-11-27 10:55:19 MSK
+Duration: 20s, Total samples = 1.94s ( 9.70%)
+Showing nodes accounting for 1.09s, 56.19% of 1.94s total
+Showing top 30 nodes out of 516
+      flat  flat%   sum%        cum   cum%
+     0.47s 24.23% 24.23%      0.47s 24.23%  internal/runtime/syscall/linux.Syscall6
+     0.09s  4.64% 28.87%      0.09s  4.64%  runtime.futex
+     0.06s  3.09% 31.96%      0.06s  3.09%  runtime.nanotime
+     0.04s  2.06% 34.02%      0.05s  2.58%  runtime.typePointers.next
+     0.03s  1.55% 35.57%      0.12s  6.19%  github.com/jackc/pgx/v5.(*baseRows).Scan
+     0.02s  1.03% 36.60%      0.02s  1.03%  github.com/google/uuid.xtob (inline)
+     0.02s  1.03% 37.63%      0.15s  7.73%  github.com/jackc/pgx/v5/pgproto3.(*Frontend).Receive
+     0.02s  1.03% 38.66%      0.02s  1.03%  go.opentelemetry.io/otel/sdk/internal/attrnorm.Truncate
+     0.02s  1.03% 39.69%      0.03s  1.55%  go.opentelemetry.io/otel/trace.NewSpanStartConfig
+     0.02s  1.03% 40.72%      0.02s  1.03%  internal/bytealg.IndexByteString
+     0.02s  1.03% 41.75%      0.35s 18.04%  internal/poll.(*FD).Write
+     0.02s  1.03% 42.78%      0.02s  1.03%  internal/runtime/maps.memHashAES
+     0.02s  1.03% 43.81%      0.02s  1.03%  runtime.interhash
+     0.02s  1.03% 44.85%      0.13s  6.70%  runtime.mallocgc
+     0.02s  1.03% 45.88%      0.02s  1.03%  runtime.mallocgcSmallScanNoHeaderSC2
+     0.02s  1.03% 46.91%      0.02s  1.03%  runtime.mallocgcSmallScanNoHeaderSC5
+     0.02s  1.03% 47.94%      0.04s  2.06%  runtime.mallocgcTinySC2
+     0.02s  1.03% 48.97%      0.04s  2.06%  runtime.mapaccess1_fast64
+     0.02s  1.03% 50.00%      0.10s  5.15%  runtime.netpoll
+     0.02s  1.03% 51.03%      0.02s  1.03%  runtime.unlock2
+     0.01s  0.52% 51.55%      0.01s  0.52%  bytes.Cut
+     0.01s  0.52% 52.06%      0.01s  0.52%  context.(*cancelCtx).Done
+     0.01s  0.52% 52.58%      0.02s  1.03%  context.(*cancelCtx).propagateCancel
+     0.01s  0.52% 53.09%      0.01s  0.52%  context.(*timerCtx).Done
+     0.01s  0.52% 53.61%      0.01s  0.52%  context.value
+     0.01s  0.52% 54.12%      0.01s  0.52%  encoding/hex.Encode (inline)
+     0.01s  0.52% 54.64%      0.01s  0.52%  encoding/json/jsontext.(*encoderState).WriteToken
+     0.01s  0.52% 55.15%      0.01s  0.52%  encoding/json/v2.makeMethodArshaler.func1
+     0.01s  0.52% 55.67%      0.04s  2.06%  fmt.(*pp).doPrintf
+     0.01s  0.52% 56.19%      0.02s  1.03%  fmt.(*pp).fmtString

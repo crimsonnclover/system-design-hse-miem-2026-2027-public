@@ -169,6 +169,9 @@ func (f fakeCatalog) GetEvent(_ context.Context, id uuid.UUID) (catalogapi.Event
 func (f fakeCatalog) GetSeat(_ context.Context, seatID int64) (catalogapi.Seat, error) {
 	return catalogapi.Seat{ID: seatID, VenueID: f.venueID}, nil
 }
+func (f fakeCatalog) SectorGeometry(context.Context, uuid.UUID) (catalogapi.SectorGeometry, error) {
+	return catalogapi.SectorGeometry{}, catalogapi.ErrSectorNotFound
+}
 func (f fakeCatalog) SeatMap(context.Context, uuid.UUID) (catalogapi.SeatMap, error) {
 	return catalogapi.SeatMap{}, nil
 }

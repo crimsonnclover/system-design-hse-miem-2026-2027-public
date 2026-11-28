@@ -129,6 +129,49 @@ paths:
         "409": { description: Место занято (`seat_held`), продано (`seat_sold`) или продажи закрыты (`sales_closed`) }
         "422": { description: Лимит 4 билета (`hold_limit`), место не с этой площадки (`seat_not_in_event`), валидация }
 
+  /v1/holds/group:
+    post:
+      tags: [booking]
+      summary: Атомарно удержать 1–4 соседних места в одном ряду
+      description: |
+        Только seated-сектор площадки мероприятия. При отказе ни одного нового hold.
+        Ключ повтора scoped по пользователю; другое event/sector/count с тем же ключом — 409.
+        Повтор возвращает исходную группу и текущие статусы hold, не продлевая TTL.
+        После создания отдельные hold можно освобождать и оплачивать обычным API.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+          description: Непустой ключ, максимум 128 байт UTF-8
+        - name: X-Admission-Token
+          in: header
+          schema: { type: string }
+          description: Обязателен при включённой очереди
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [event_id, sector_id, user_id, count]
+              properties:
+                event_id: { type: string, format: uuid }
+                sector_id: { type: string, format: uuid }
+                user_id: { type: string, format: uuid }
+                count: { type: integer, minimum: 1, maximum: 4 }
+      responses:
+        "201": { description: Группа создана, content: { application/json: { schema: { $ref: "#/components/schemas/GroupHold" } } } }
+        "200": { description: Повтор существующей группы, content: { application/json: { schema: { $ref: "#/components/schemas/GroupHold" } } } }
+        "400": { description: Некорректный JSON или тип поля }
+        "401": { description: Нет действующего admission }
+        "404": { description: Мероприятие или сектор не найден }
+        "409": { description: group_unavailable, group_contention, sales_closed или idempotency_conflict }
+        "422": { description: validation, seat_not_in_event или hold_limit }
+        "500": { description: Внутренняя ошибка }
+        "503": { description: Пул БД занят или технический таймаут }
+
   /v1/holds/{id}:
     get:
       tags: [booking]
@@ -343,6 +386,20 @@ components:
         status: { type: string, enum: [active, released, confirmed] }
         expires_at: { type: string, format: date-time }
         created_at: { type: string, format: date-time }
+    GroupHold:
+      type: object
+      required: [group_id, event_id, sector_id, user_id, count, row_no, first_seat_no, created_at, expires_at, holds]
+      properties:
+        group_id: { type: string, format: uuid }
+        event_id: { type: string, format: uuid }
+        sector_id: { type: string, format: uuid }
+        user_id: { type: string, format: uuid }
+        count: { type: integer, minimum: 1, maximum: 4 }
+        row_no: { type: integer, minimum: 1 }
+        first_seat_no: { type: integer, minimum: 1 }
+        created_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+        holds: { type: array, minItems: 1, maxItems: 4, items: { $ref: "#/components/schemas/Hold" } }
     Order:
       type: object
       properties:

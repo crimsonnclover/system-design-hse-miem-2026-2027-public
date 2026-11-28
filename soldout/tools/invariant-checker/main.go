@@ -69,6 +69,24 @@ var invariantI5 = invariant{"I5", "каждому paid заказу — ровн
 		) n ON n.order_id = o.id::text
 		WHERE o.status = 'paid' AND coalesce(n.n, 0) <> 1`}
 
+// I7 проверяет исторический состав группы, включая пустые/частичные группы.
+var invariantI7 = invariant{"I7", "группа содержит ровно N смежных мест одного ряда и владельца", `
+ SELECT count(*) FROM (
+ SELECT g.id FROM hold_groups g
+ LEFT JOIN hold_group_items i ON i.group_id=g.id
+ LEFT JOIN holds h ON h.id=i.hold_id
+ LEFT JOIN seats s ON s.id=h.seat_id
+ LEFT JOIN sectors sec ON sec.id=s.sector_id
+ LEFT JOIN events e ON e.id=g.event_id
+ GROUP BY g.id
+ HAVING count(h.id)<>g.count OR count(DISTINCT h.seat_id)<>g.count
+ OR min(s.seat_no)<>g.first_seat_no OR max(s.seat_no)-min(s.seat_no)+1<>g.count
+ OR bool_or(s.id IS NULL OR sec.id IS NULL OR e.id IS NULL
+    OR h.event_id<>g.event_id OR h.user_id<>g.user_id
+    OR s.sector_id<>g.sector_id OR s.row_no<>g.row_no OR sec.venue_id<>e.venue_id
+    OR i.seat_no<>s.seat_no OR h.created_at<>g.created_at OR h.expires_at<>g.expires_at)
+ ) broken`}
+
 func main() {
 	dsn := flag.String("dsn", os.Getenv("DATABASE_URL"), "строка подключения PostgreSQL (или DATABASE_URL)")
 	withI5 := flag.Bool("i5", false, "проверять I5 (уведомления; актуально с занятия 3)")
@@ -88,7 +106,7 @@ func main() {
 	}
 	defer pool.Close()
 
-	checks := invariants
+	checks := append(append([]invariant(nil), invariants...), invariantI7)
 	if *withI6 {
 		checks = append(checks, invariantI6)
 	}

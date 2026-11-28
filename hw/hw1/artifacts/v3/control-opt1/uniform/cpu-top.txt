@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 7834fd0d825d4e3404a99b9ef8cde0aaee908574
+Type: cpu
+Time: 2026-11-27 20:54:47 MSK
+Duration: 20s, Total samples = 1.16s ( 5.80%)
+Showing nodes accounting for 0.74s, 63.79% of 1.16s total
+Showing top 30 nodes out of 453
+      flat  flat%   sum%        cum   cum%
+     0.30s 25.86% 25.86%      0.30s 25.86%  internal/runtime/syscall/linux.Syscall6
+     0.04s  3.45% 29.31%      0.04s  3.45%  runtime.futex
+     0.04s  3.45% 32.76%      0.04s  3.45%  runtime.getMCache
+     0.02s  1.72% 34.48%      0.02s  1.72%  google.golang.org/protobuf/internal/impl.(*MessageInfo).sizePointerSlow
+     0.02s  1.72% 36.21%      0.02s  1.72%  internal/poll.(*pollDesc).wait
+     0.02s  1.72% 37.93%      0.02s  1.72%  internal/runtime/maps.(*Map).getWithKeySmall
+     0.02s  1.72% 39.66%      0.03s  2.59%  runtime.(*mcache).refill
+     0.02s  1.72% 41.38%      0.03s  2.59%  runtime.(*stkframe).getStackMap
+     0.02s  1.72% 43.10%      0.02s  1.72%  runtime.nanotime
+     0.02s  1.72% 44.83%      0.02s  1.72%  runtime.step
+     0.02s  1.72% 46.55%      0.02s  1.72%  runtime.write1
+     0.02s  1.72% 48.28%      0.02s  1.72%  time.(*Time).addSec
+     0.01s  0.86% 49.14%      0.01s  0.86%  bufio.(*Reader).ReadLine
+     0.01s  0.86% 50.00%      0.03s  2.59%  bufio.(*Reader).fill
+     0.01s  0.86% 50.86%      0.01s  0.86%  context.WithCancel.func1
+     0.01s  0.86% 51.72%      0.01s  0.86%  context.WithDeadlineCause.func3
+     0.01s  0.86% 52.59%      0.01s  0.86%  encoding/json/jsontext.(*objectNameStack).push
+     0.01s  0.86% 53.45%      0.04s  3.45%  encoding/json/v2.makeSliceArshaler.func2
+     0.01s  0.86% 54.31%      0.01s  0.86%  encoding/json/v2.makeStringArshaler.func1
+     0.01s  0.86% 55.17%      0.04s  3.45%  encoding/json/v2.makeStructArshaler.func2
+     0.01s  0.86% 56.03%      0.02s  1.72%  github.com/exaring/otelpgx.(*Tracer).TraceQueryStart
+     0.01s  0.86% 56.90%      0.01s  0.86%  github.com/google/uuid.Parse
+     0.01s  0.86% 57.76%      0.08s  6.90%  github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next
+     0.01s  0.86% 58.62%      0.04s  3.45%  github.com/jackc/pgx/v5/pgtype.(*Map).planEncodeDepth
+     0.01s  0.86% 59.48%      0.03s  2.59%  github.com/jackc/pgx/v5/pgtype.(*Map).planScan
+     0.01s  0.86% 60.34%      0.01s  0.86%  github.com/jackc/pgx/v5/pgtype.(*TimestamptzCodec).PlanScan
+     0.01s  0.86% 61.21%      0.01s  0.86%  github.com/jackc/pgx/v5/pgtype.TryWrapStructEncodePlan
+     0.01s  0.86% 62.07%      0.01s  0.86%  github.com/jackc/pgx/v5/pgtype.codecScan
+     0.01s  0.86% 62.93%      0.01s  0.86%  github.com/jackc/pgx/v5/pgtype.scanPlanBinaryInt8ToInt.Scan
+     0.01s  0.86% 63.79%      0.01s  0.86%  github.com/jackc/puddle/v2.(*Pool[go.shape.*uint8]).releaseAcquiredResource

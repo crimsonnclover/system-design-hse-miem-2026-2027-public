@@ -117,11 +117,20 @@ var (
 	ErrValidation        = errors.New("catalog: некорректные данные")
 )
 
+// SectorGeometry — неизменяемая планировка, без асинхронных статусов мест.
+type SectorGeometry struct {
+	ID      uuid.UUID
+	VenueID uuid.UUID
+	Kind    SectorKind
+	Seats   []Seat
+}
+
 // Service — публичный сервис каталога.
 type Service interface {
 	ListEvents(ctx context.Context) ([]Event, error)
 	GetEvent(ctx context.Context, id uuid.UUID) (Event, error)
 	GetSeat(ctx context.Context, seatID int64) (Seat, error)
+	SectorGeometry(ctx context.Context, sectorID uuid.UUID) (SectorGeometry, error)
 	SeatMap(ctx context.Context, eventID uuid.UUID) (SeatMap, error)
 	SectorSeatMap(ctx context.Context, eventID, sectorID uuid.UUID) (SectorSeatMapResult, error)
 	CreateEvent(ctx context.Context, in CreateEventInput) (Event, error)

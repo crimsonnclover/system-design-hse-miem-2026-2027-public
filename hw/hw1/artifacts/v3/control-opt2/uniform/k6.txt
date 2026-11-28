@@ -1,0 +1,241 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/storm.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 1m30s max duration (incl. graceful stop):
+              * storm: 20.00 iterations/s for 1m0s (maxVUs: 50, gracefulStop: 30s)
+
+
+running (0m01.0s), 00/50 VUs, 20 complete and 0 interrupted iterations
+storm   [   2% ] 00/50 VUs  0m01.0s/1m0s  20.00 iters/s
+
+running (0m02.0s), 00/50 VUs, 40 complete and 0 interrupted iterations
+storm   [   3% ] 00/50 VUs  0m02.0s/1m0s  20.00 iters/s
+
+running (0m03.0s), 00/50 VUs, 60 complete and 0 interrupted iterations
+storm   [   5% ] 00/50 VUs  0m03.0s/1m0s  20.00 iters/s
+
+running (0m04.0s), 00/50 VUs, 80 complete and 0 interrupted iterations
+storm   [   7% ] 00/50 VUs  0m04.0s/1m0s  20.00 iters/s
+
+running (0m05.0s), 00/50 VUs, 100 complete and 0 interrupted iterations
+storm   [   8% ] 00/50 VUs  0m05.0s/1m0s  20.00 iters/s
+
+running (0m06.0s), 00/50 VUs, 120 complete and 0 interrupted iterations
+storm   [  10% ] 00/50 VUs  0m06.0s/1m0s  20.00 iters/s
+
+running (0m07.0s), 00/50 VUs, 140 complete and 0 interrupted iterations
+storm   [  12% ] 00/50 VUs  0m07.0s/1m0s  20.00 iters/s
+
+running (0m08.0s), 00/50 VUs, 160 complete and 0 interrupted iterations
+storm   [  13% ] 00/50 VUs  0m08.0s/1m0s  20.00 iters/s
+
+running (0m09.0s), 00/50 VUs, 180 complete and 0 interrupted iterations
+storm   [  15% ] 00/50 VUs  0m09.0s/1m0s  20.00 iters/s
+
+running (0m10.0s), 00/50 VUs, 200 complete and 0 interrupted iterations
+storm   [  17% ] 00/50 VUs  0m10.0s/1m0s  20.00 iters/s
+
+running (0m11.0s), 00/50 VUs, 220 complete and 0 interrupted iterations
+storm   [  18% ] 00/50 VUs  0m11.0s/1m0s  20.00 iters/s
+
+running (0m12.0s), 00/50 VUs, 240 complete and 0 interrupted iterations
+storm   [  20% ] 00/50 VUs  0m12.0s/1m0s  20.00 iters/s
+
+running (0m13.0s), 00/50 VUs, 260 complete and 0 interrupted iterations
+storm   [  22% ] 00/50 VUs  0m13.0s/1m0s  20.00 iters/s
+
+running (0m14.0s), 00/50 VUs, 280 complete and 0 interrupted iterations
+storm   [  23% ] 00/50 VUs  0m14.0s/1m0s  20.00 iters/s
+
+running (0m15.0s), 00/50 VUs, 300 complete and 0 interrupted iterations
+storm   [  25% ] 00/50 VUs  0m15.0s/1m0s  20.00 iters/s
+
+running (0m16.0s), 00/50 VUs, 320 complete and 0 interrupted iterations
+storm   [  27% ] 00/50 VUs  0m16.0s/1m0s  20.00 iters/s
+
+running (0m17.0s), 00/50 VUs, 340 complete and 0 interrupted iterations
+storm   [  28% ] 00/50 VUs  0m17.0s/1m0s  20.00 iters/s
+
+running (0m18.0s), 00/50 VUs, 360 complete and 0 interrupted iterations
+storm   [  30% ] 00/50 VUs  0m18.0s/1m0s  20.00 iters/s
+
+running (0m19.0s), 00/50 VUs, 380 complete and 0 interrupted iterations
+storm   [  32% ] 00/50 VUs  0m19.0s/1m0s  20.00 iters/s
+
+running (0m20.0s), 00/50 VUs, 400 complete and 0 interrupted iterations
+storm   [  33% ] 00/50 VUs  0m20.0s/1m0s  20.00 iters/s
+
+running (0m21.0s), 00/50 VUs, 420 complete and 0 interrupted iterations
+storm   [  35% ] 00/50 VUs  0m21.0s/1m0s  20.00 iters/s
+
+running (0m22.0s), 00/50 VUs, 440 complete and 0 interrupted iterations
+storm   [  37% ] 00/50 VUs  0m22.0s/1m0s  20.00 iters/s
+
+running (0m23.0s), 00/50 VUs, 460 complete and 0 interrupted iterations
+storm   [  38% ] 00/50 VUs  0m23.0s/1m0s  20.00 iters/s
+
+running (0m24.0s), 00/50 VUs, 480 complete and 0 interrupted iterations
+storm   [  40% ] 00/50 VUs  0m24.0s/1m0s  20.00 iters/s
+
+running (0m25.0s), 00/50 VUs, 500 complete and 0 interrupted iterations
+storm   [  42% ] 00/50 VUs  0m25.0s/1m0s  20.00 iters/s
+
+running (0m26.0s), 00/50 VUs, 520 complete and 0 interrupted iterations
+storm   [  43% ] 00/50 VUs  0m26.0s/1m0s  20.00 iters/s
+
+running (0m27.0s), 00/50 VUs, 540 complete and 0 interrupted iterations
+storm   [  45% ] 00/50 VUs  0m27.0s/1m0s  20.00 iters/s
+
+running (0m28.0s), 00/50 VUs, 560 complete and 0 interrupted iterations
+storm   [  47% ] 00/50 VUs  0m28.0s/1m0s  20.00 iters/s
+
+running (0m29.0s), 00/50 VUs, 580 complete and 0 interrupted iterations
+storm   [  48% ] 00/50 VUs  0m29.0s/1m0s  20.00 iters/s
+
+running (0m30.0s), 00/50 VUs, 600 complete and 0 interrupted iterations
+storm   [  50% ] 00/50 VUs  0m30.0s/1m0s  20.00 iters/s
+
+running (0m31.0s), 00/50 VUs, 620 complete and 0 interrupted iterations
+storm   [  52% ] 00/50 VUs  0m31.0s/1m0s  20.00 iters/s
+
+running (0m32.0s), 00/50 VUs, 640 complete and 0 interrupted iterations
+storm   [  53% ] 00/50 VUs  0m32.0s/1m0s  20.00 iters/s
+
+running (0m33.0s), 00/50 VUs, 660 complete and 0 interrupted iterations
+storm   [  55% ] 00/50 VUs  0m33.0s/1m0s  20.00 iters/s
+
+running (0m34.0s), 00/50 VUs, 680 complete and 0 interrupted iterations
+storm   [  57% ] 00/50 VUs  0m34.0s/1m0s  20.00 iters/s
+
+running (0m35.0s), 00/50 VUs, 700 complete and 0 interrupted iterations
+storm   [  58% ] 00/50 VUs  0m35.0s/1m0s  20.00 iters/s
+
+running (0m36.0s), 00/50 VUs, 720 complete and 0 interrupted iterations
+storm   [  60% ] 00/50 VUs  0m36.0s/1m0s  20.00 iters/s
+
+running (0m37.0s), 00/50 VUs, 740 complete and 0 interrupted iterations
+storm   [  62% ] 00/50 VUs  0m37.0s/1m0s  20.00 iters/s
+
+running (0m38.0s), 00/50 VUs, 760 complete and 0 interrupted iterations
+storm   [  63% ] 00/50 VUs  0m38.0s/1m0s  20.00 iters/s
+
+running (0m39.0s), 00/50 VUs, 780 complete and 0 interrupted iterations
+storm   [  65% ] 00/50 VUs  0m39.0s/1m0s  20.00 iters/s
+
+running (0m40.0s), 00/50 VUs, 800 complete and 0 interrupted iterations
+storm   [  67% ] 00/50 VUs  0m40.0s/1m0s  20.00 iters/s
+
+running (0m41.0s), 00/50 VUs, 820 complete and 0 interrupted iterations
+storm   [  68% ] 00/50 VUs  0m41.0s/1m0s  20.00 iters/s
+
+running (0m42.0s), 00/50 VUs, 840 complete and 0 interrupted iterations
+storm   [  70% ] 00/50 VUs  0m42.0s/1m0s  20.00 iters/s
+
+running (0m43.0s), 00/50 VUs, 860 complete and 0 interrupted iterations
+storm   [  72% ] 00/50 VUs  0m43.0s/1m0s  20.00 iters/s
+
+running (0m44.0s), 00/50 VUs, 880 complete and 0 interrupted iterations
+storm   [  73% ] 00/50 VUs  0m44.0s/1m0s  20.00 iters/s
+
+running (0m45.0s), 00/50 VUs, 900 complete and 0 interrupted iterations
+storm   [  75% ] 00/50 VUs  0m45.0s/1m0s  20.00 iters/s
+
+running (0m46.0s), 00/50 VUs, 920 complete and 0 interrupted iterations
+storm   [  77% ] 00/50 VUs  0m46.0s/1m0s  20.00 iters/s
+
+running (0m47.0s), 00/50 VUs, 940 complete and 0 interrupted iterations
+storm   [  78% ] 00/50 VUs  0m47.0s/1m0s  20.00 iters/s
+
+running (0m48.0s), 00/50 VUs, 960 complete and 0 interrupted iterations
+storm   [  80% ] 00/50 VUs  0m48.0s/1m0s  20.00 iters/s
+
+running (0m49.0s), 00/50 VUs, 980 complete and 0 interrupted iterations
+storm   [  82% ] 00/50 VUs  0m49.0s/1m0s  20.00 iters/s
+
+running (0m50.0s), 00/50 VUs, 1000 complete and 0 interrupted iterations
+storm   [  83% ] 00/50 VUs  0m50.0s/1m0s  20.00 iters/s
+
+running (0m51.0s), 00/50 VUs, 1020 complete and 0 interrupted iterations
+storm   [  85% ] 00/50 VUs  0m51.0s/1m0s  20.00 iters/s
+
+running (0m52.0s), 00/50 VUs, 1040 complete and 0 interrupted iterations
+storm   [  87% ] 00/50 VUs  0m52.0s/1m0s  20.00 iters/s
+
+running (0m53.0s), 00/50 VUs, 1060 complete and 0 interrupted iterations
+storm   [  88% ] 00/50 VUs  0m53.0s/1m0s  20.00 iters/s
+
+running (0m54.0s), 00/50 VUs, 1080 complete and 0 interrupted iterations
+storm   [  90% ] 00/50 VUs  0m54.0s/1m0s  20.00 iters/s
+
+running (0m55.0s), 00/50 VUs, 1100 complete and 0 interrupted iterations
+storm   [  92% ] 00/50 VUs  0m55.0s/1m0s  20.00 iters/s
+
+running (0m56.0s), 00/50 VUs, 1120 complete and 0 interrupted iterations
+storm   [  93% ] 00/50 VUs  0m56.0s/1m0s  20.00 iters/s
+
+running (0m57.0s), 00/50 VUs, 1140 complete and 0 interrupted iterations
+storm   [  95% ] 00/50 VUs  0m57.0s/1m0s  20.00 iters/s
+
+running (0m58.0s), 00/50 VUs, 1160 complete and 0 interrupted iterations
+storm   [  97% ] 00/50 VUs  0m58.0s/1m0s  20.00 iters/s
+
+running (0m59.0s), 00/50 VUs, 1180 complete and 0 interrupted iterations
+storm   [  98% ] 00/50 VUs  0m59.0s/1m0s  20.00 iters/s
+
+running (1m00.0s), 00/50 VUs, 1200 complete and 0 interrupted iterations
+storm   [ 100% ] 00/50 VUs  1m00.0s/1m0s  20.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{name:hold}
+    ✓ 'p(99)<500' p(99)=6.51ms
+
+    http_req_duration{name:seatmap}
+    ✓ 'p(99)<200' p(99)=7.9ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2143    35.716093/s
+    checks_succeeded...: 100.00% 2143 out of 2143
+    checks_failed......: 0.00%   0 out of 2143
+
+    ✓ queue/join 200
+    ✓ hold 201/409
+    ✓ seatmap 200
+
+    HTTP
+    http_req_duration..............: avg=3.09ms p(50)=3.34ms p(95)=4.65ms p(99)=7.42ms  max=63.74ms
+      { expected_response:true }...: avg=3.09ms p(50)=3.34ms p(95)=4.65ms p(99)=7.42ms  max=63.74ms
+      { name:hold }................: avg=3.53ms p(50)=3.63ms p(95)=4.82ms p(99)=6.51ms  max=22.79ms
+      { name:seatmap }.............: avg=1.57ms p(50)=1.5ms  p(95)=2.47ms p(99)=7.9ms   max=13.08ms
+    http_req_failed................: 0.00%  0 out of 2143
+    http_reqs......................: 2143   35.716093/s
+
+    EXECUTION
+    iteration_duration.............: avg=6.19ms p(50)=7.21ms p(95)=9.83ms p(99)=13.47ms max=69.06ms
+    iterations.....................: 1200   19.999679/s
+    vus............................: 0      min=0         max=1 
+    vus_max........................: 50     min=50        max=50
+
+    NETWORK
+    data_received..................: 13 MB  208 kB/s
+    data_sent......................: 539 kB 9.0 kB/s
+
+
+
+
+running (1m00.0s), 00/50 VUs, 1200 complete and 0 interrupted iterations
+storm ✓ [ 100% ] 00/50 VUs  1m0s  20.00 iters/s

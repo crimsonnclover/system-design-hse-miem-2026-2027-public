@@ -116,7 +116,7 @@ func (r *Repo) SeatsBySector(ctx context.Context, sectorID uuid.UUID) ([]domain.
 		SELECT s.id, s.sector_id, sec.venue_id, s.row_no, s.seat_no
 		FROM seats s JOIN sectors sec ON sec.id = s.sector_id
 		WHERE s.sector_id = $1
-		ORDER BY s.id`, sectorID)
+		ORDER BY s.row_no, s.seat_no, s.id`, sectorID)
 	if err != nil {
 		return nil, fmt.Errorf("catalog/pg: seats by sector: %w", err)
 	}

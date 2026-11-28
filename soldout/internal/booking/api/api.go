@@ -122,6 +122,30 @@ type CreateHoldInput struct {
 	AdmissionToken string
 }
 
+// CreateGroupHoldInput — атомарное удержание смежных мест.
+type CreateGroupHoldInput struct {
+	EventID        uuid.UUID
+	SectorID       uuid.UUID
+	UserID         uuid.UUID
+	Count          int
+	IdempotencyKey string
+	AdmissionToken string
+}
+
+// GroupHold — неизменяемый состав группы и текущие состояния её удержаний.
+type GroupHold struct {
+	ID          uuid.UUID `json:"group_id"`
+	EventID     uuid.UUID `json:"event_id"`
+	SectorID    uuid.UUID `json:"sector_id"`
+	UserID      uuid.UUID `json:"user_id"`
+	Count       int       `json:"count"`
+	RowNo       int       `json:"row_no"`
+	FirstSeatNo int       `json:"first_seat_no"`
+	CreatedAt   time.Time `json:"created_at"`
+	ExpiresAt   time.Time `json:"expires_at"`
+	Holds       []Hold    `json:"holds"`
+}
+
 // CreateOrderInput — POST /v1/orders.
 type CreateOrderInput struct {
 	HoldIDs        []uuid.UUID
@@ -134,6 +158,13 @@ type PayOrderInput struct {
 	OrderID        uuid.UUID
 	IdempotencyKey string // пусто — используется id заказа
 }
+
+// Ошибки группового бронирования.
+var (
+	ErrGroupNotFound    = errors.New("booking: группа не найдена")
+	ErrGroupUnavailable = errors.New("booking: нет подходящих смежных мест")
+	ErrGroupContention  = errors.New("booking: исчерпан лимит попыток групповой брони")
+)
 
 // Ошибки модуля.
 var (
@@ -204,6 +235,7 @@ type Service interface {
 	SeatStateReader
 	SoldCounter
 	CreateHold(ctx context.Context, in CreateHoldInput) (Hold, error)
+	CreateGroupHold(ctx context.Context, in CreateGroupHoldInput) (GroupHold, bool, error)
 	ReleaseHold(ctx context.Context, holdID uuid.UUID) error
 	GetHold(ctx context.Context, holdID uuid.UUID) (Hold, error)
 	CreateOrder(ctx context.Context, in CreateOrderInput) (Order, bool, error) // bool: true — заказ создан, false — повтор

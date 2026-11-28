@@ -331,3 +331,16 @@ break-goroutine:
 
 restore:
 	$(MAKE) up-stack
+
+# V3: запуск без пересоздания стенда. В lite не отправляем метрики в отключённый Prometheus.
+V3_MODE ?= uniform
+V3_RATE ?= 20
+V3_DURATION ?= 60s
+V3_SEED ?= 101
+.PHONY: v3
+v3:
+	@mkdir -p $(RESULTS)
+	$(COMPOSE) -f compose/lite.yml --profile load run --rm --no-deps \
+		-e SEATS_PER_EVENT=4000 -e V3_MODE=$(V3_MODE) -e V3_RATE=$(V3_RATE) \
+		-e V3_DURATION=$(V3_DURATION) -e V3_SEED=$(V3_SEED) \
+		k6 run --summary-export=/results/v3-$(V3_MODE)-$(STEP).json /scripts/v3.js

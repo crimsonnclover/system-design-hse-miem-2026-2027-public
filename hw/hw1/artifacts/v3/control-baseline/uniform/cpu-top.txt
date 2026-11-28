@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 3ddfef336e68eede6089b3b84f6e3b2290cc800b
+Type: cpu
+Time: 2026-11-27 20:53:12 MSK
+Duration: 20s, Total samples = 1.09s ( 5.45%)
+Showing nodes accounting for 0.70s, 64.22% of 1.09s total
+Showing top 30 nodes out of 412
+      flat  flat%   sum%        cum   cum%
+     0.34s 31.19% 31.19%      0.34s 31.19%  internal/runtime/syscall/linux.Syscall6
+     0.03s  2.75% 33.94%      0.03s  2.75%  runtime.getMCache (inline)
+     0.02s  1.83% 35.78%      0.02s  1.83%  github.com/valkey-io/valkey-go.(*singleClient).B
+     0.02s  1.83% 37.61%      0.02s  1.83%  internal/poll.(*pollDesc).wait
+     0.02s  1.83% 39.45%      0.02s  1.83%  runtime.(*stkframe).getStackMap
+     0.02s  1.83% 41.28%      0.02s  1.83%  runtime.pcvalue
+     0.02s  1.83% 43.12%      0.02s  1.83%  time.now
+     0.01s  0.92% 44.04%      0.01s  0.92%  context.WithDeadlineCause.func3
+     0.01s  0.92% 44.95%      0.01s  0.92%  encoding/json/jsontext.(*encoderState).WriteToken
+     0.01s  0.92% 45.87%      0.02s  1.83%  encoding/json/v2.makeStructArshaler.func2
+     0.01s  0.92% 46.79%      0.01s  0.92%  encoding/json/v2.makeTimeArshaler.func4
+     0.01s  0.92% 47.71%      0.01s  0.92%  errors.Is
+     0.01s  0.92% 48.62%      0.04s  3.67%  github.com/go-chi/chi/v5.(*node).findRoute
+     0.01s  0.92% 49.54%      0.01s  0.92%  github.com/go-chi/chi/v5.RouteContext (inline)
+     0.01s  0.92% 50.46%      0.16s 14.68%  github.com/jackc/pgx/v5.(*Conn).Query
+     0.01s  0.92% 51.38%      0.01s  0.92%  github.com/jackc/pgx/v5.(*Conn).deallocateInvalidatedCachedStatements
+     0.01s  0.92% 52.29%      0.01s  0.92%  github.com/jackc/pgx/v5.(*Conn).exec.func1
+     0.01s  0.92% 53.21%      0.04s  3.67%  github.com/jackc/pgx/v5.(*dbTx).Commit
+     0.01s  0.92% 54.13%      0.02s  1.83%  github.com/jackc/pgx/v5/pgconn.(*ResultReader).receiveMessage
+     0.01s  0.92% 55.05%      0.02s  1.83%  github.com/jackc/pgx/v5/pgconn/ctxwatch.(*ContextWatcher).Watch
+     0.01s  0.92% 55.96%      0.01s  0.92%  github.com/jackc/pgx/v5/pgtype.TryWrapBuiltinTypeScanPlan
+     0.01s  0.92% 56.88%      0.01s  0.92%  github.com/jackc/pgx/v5/pgtype.TryWrapFindUnderlyingTypeEncodePlan
+     0.01s  0.92% 57.80%      0.01s  0.92%  github.com/jackc/pgx/v5/pgtype.TryWrapStructEncodePlan
+     0.01s  0.92% 58.72%      0.02s  1.83%  github.com/jackc/puddle/v2.(*Pool[go.shape.*uint8]).releaseAcquiredResource
+     0.01s  0.92% 59.63%      0.01s  0.92%  github.com/prometheus/client_golang/prometheus.matchLabelValues (inline)
+     0.01s  0.92% 60.55%      0.07s  6.42%  github.com/valkey-io/valkey-go.(*singleClient).Do
+     0.01s  0.92% 61.47%      0.55s 50.46%  go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp.(*middleware).serveHTTP
+     0.01s  0.92% 62.39%      0.56s 51.38%  go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp.NewMiddleware.func2.1
+     0.01s  0.92% 63.30%      0.02s  1.83%  go.opentelemetry.io/otel/exporters/otlp/otlptrace/internal/tracetransform.KeyValues
+     0.01s  0.92% 64.22%      0.01s  0.92%  go.opentelemetry.io/otel/internal/global.(*sfHistogram).Enabled

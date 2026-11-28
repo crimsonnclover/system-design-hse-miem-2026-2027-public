@@ -1,0 +1,228 @@
+docker compose -f docker-compose.yml -f compose/lesson-02.yml -f compose/lesson-04.yml -f compose/lite.yml --profile load run --rm --no-deps \
+		-e SEATS_PER_EVENT=4000 -e V3_MODE=uniform -e V3_RATE=2 \
+		-e V3_DURATION=5s -e V3_SEED=101 \
+		k6 run --summary-export=/results/v3-uniform-hw1.json /scripts/v3.js
+ k6 Pulling 
+ 4f4fb700ef54 Pulling fs layer 
+ b07aa85bd044 Pulling fs layer 
+ 8a9f36f5f66b Pulling fs layer 
+ 6e174226ea69 Pulling fs layer 
+ 4f4fb700ef54 Already exists 
+ 4f4fb700ef54 Pull complete 
+ b07aa85bd044 Downloading [=>                                                 ]  1.049MB/28.86MB
+ b07aa85bd044 Downloading [===>                                               ]  2.097MB/28.86MB
+ b07aa85bd044 Downloading [=====>                                             ]  3.146MB/28.86MB
+ 8a9f36f5f66b Download complete 
+ b07aa85bd044 Downloading [=====>                                             ]  3.146MB/28.86MB
+ b07aa85bd044 Downloading [==========>                                        ]  6.291MB/28.86MB
+ b07aa85bd044 Downloading [==========>                                        ]  6.291MB/28.86MB
+ b07aa85bd044 Downloading [==========>                                        ]  6.291MB/28.86MB
+ b07aa85bd044 Downloading [==================>                                ]  10.49MB/28.86MB
+ b07aa85bd044 Downloading [==================>                                ]  10.49MB/28.86MB
+ b07aa85bd044 Downloading [=======================>                           ]  13.63MB/28.86MB
+ 6e174226ea69 Downloading [============>                                      ]  1.049MB/4.131MB
+ b07aa85bd044 Downloading [=========================>                         ]  14.68MB/28.86MB
+ 6e174226ea69 Downloading [============>                                      ]  1.049MB/4.131MB
+ b07aa85bd044 Downloading [=============================>                     ]  16.78MB/28.86MB
+ 6e174226ea69 Downloading [============>                                      ]  1.049MB/4.131MB
+ b07aa85bd044 Downloading [=============================>                     ]  16.78MB/28.86MB
+ 6e174226ea69 Downloading [============>                                      ]  1.049MB/4.131MB
+ b07aa85bd044 Downloading [================================>                  ]  18.87MB/28.86MB
+ 6e174226ea69 Downloading [=========================>                         ]  2.097MB/4.131MB
+ b07aa85bd044 Downloading [================================>                  ]  18.87MB/28.86MB
+ 6e174226ea69 Downloading [=========================>                         ]  2.097MB/4.131MB
+ b07aa85bd044 Downloading [================================>                  ]  18.87MB/28.86MB
+ 6e174226ea69 Downloading [=========================>                         ]  2.097MB/4.131MB
+ b07aa85bd044 Downloading [=======================================>           ]  23.07MB/28.86MB
+ 6e174226ea69 Downloading [======================================>            ]  3.146MB/4.131MB
+ b07aa85bd044 Downloading [===========================================>       ]  25.17MB/28.86MB
+ 6e174226ea69 Download complete 
+ 8a9f36f5f66b Pull complete 
+ 6e174226ea69 Pull complete 
+ b07aa85bd044 Downloading [===============================================>   ]  27.26MB/28.86MB
+ b07aa85bd044 Download complete 
+ b07aa85bd044 Extracting 1 s
+ b07aa85bd044 Extracting 1 s
+ b07aa85bd044 Pull complete 
+ k6 Pulled 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/v3.js
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 200 max VUs, 21s max duration (incl. graceful stop):
+              * warmup: 2.00 iterations/s for 10s (maxVUs: 50-200, gracefulStop: 3s)
+              * measure: 2.00 iterations/s for 5s (maxVUs: 50-200, startTime: 13s, gracefulStop: 3s)
+
+time="2026-11-27T07:51:08Z" level=info msg="{\"event\":\"10000000-0000-4000-8000-000000000001\",\"mode\":\"uniform\",\"rate\":2,\"duration\":\"5s\",\"seed\":101,\"warmup\":\"10s\",\"measureStart\":\"13s\"}" source=console
+
+running (01.0s), 000/050 VUs, 2 complete and 0 interrupted iterations
+warmup    [  10% ] 000/050 VUs  01.0s/10s  2.00 iters/s
+measure • [   0% ] waiting      12.0s     
+
+running (02.0s), 000/050 VUs, 4 complete and 0 interrupted iterations
+warmup    [  20% ] 000/050 VUs  02.0s/10s  2.00 iters/s
+measure • [   0% ] waiting      11.0s     
+
+running (03.0s), 000/050 VUs, 6 complete and 0 interrupted iterations
+warmup    [  30% ] 000/050 VUs  03.0s/10s  2.00 iters/s
+measure • [   0% ] waiting      10.0s     
+
+running (04.0s), 000/050 VUs, 8 complete and 0 interrupted iterations
+warmup    [  40% ] 000/050 VUs  04.0s/10s  2.00 iters/s
+measure • [   0% ] waiting      09.0s     
+
+running (05.0s), 000/050 VUs, 10 complete and 0 interrupted iterations
+warmup    [  50% ] 000/050 VUs  05.0s/10s  2.00 iters/s
+measure • [   0% ] waiting      08.0s     
+
+running (06.0s), 000/050 VUs, 12 complete and 0 interrupted iterations
+warmup    [  60% ] 000/050 VUs  06.0s/10s  2.00 iters/s
+measure • [   0% ] waiting      07.0s     
+
+running (07.0s), 000/050 VUs, 14 complete and 0 interrupted iterations
+warmup    [  70% ] 000/050 VUs  07.0s/10s  2.00 iters/s
+measure • [   0% ] waiting      06.0s     
+
+running (08.0s), 000/050 VUs, 16 complete and 0 interrupted iterations
+warmup    [  80% ] 000/050 VUs  08.0s/10s  2.00 iters/s
+measure • [   0% ] waiting      05.0s     
+
+running (09.0s), 000/050 VUs, 18 complete and 0 interrupted iterations
+warmup    [  90% ] 000/050 VUs  09.0s/10s  2.00 iters/s
+measure • [   0% ] waiting      04.0s     
+
+running (10.0s), 000/050 VUs, 20 complete and 0 interrupted iterations
+warmup    [ 100% ] 000/050 VUs  10.0s/10s  2.00 iters/s
+measure • [   0% ] waiting      03.0s     
+
+running (11.0s), 000/050 VUs, 21 complete and 0 interrupted iterations
+warmup  ✓ [ 100% ] 000/050 VUs  10s  2.00 iters/s
+measure • [   0% ] waiting      02.0s
+
+running (12.0s), 000/050 VUs, 21 complete and 0 interrupted iterations
+warmup  ✓ [ 100% ] 000/050 VUs  10s  2.00 iters/s
+measure • [   0% ] waiting      01.0s
+
+running (13.0s), 000/050 VUs, 21 complete and 0 interrupted iterations
+warmup  ✓ [ 100% ] 000/050 VUs  10s  2.00 iters/s
+measure • [   0% ] waiting      00.0s
+
+running (14.0s), 000/050 VUs, 23 complete and 0 interrupted iterations
+warmup  ✓ [ 100% ] 000/050 VUs  10s      2.00 iters/s
+measure   [  20% ] 000/050 VUs  1.0s/5s  2.00 iters/s
+
+running (15.0s), 000/050 VUs, 25 complete and 0 interrupted iterations
+warmup  ✓ [ 100% ] 000/050 VUs  10s      2.00 iters/s
+measure   [  40% ] 000/050 VUs  2.0s/5s  2.00 iters/s
+
+running (16.0s), 000/050 VUs, 27 complete and 0 interrupted iterations
+warmup  ✓ [ 100% ] 000/050 VUs  10s      2.00 iters/s
+measure   [  60% ] 000/050 VUs  3.0s/5s  2.00 iters/s
+
+running (17.0s), 000/050 VUs, 29 complete and 0 interrupted iterations
+warmup  ✓ [ 100% ] 000/050 VUs  10s      2.00 iters/s
+measure   [  80% ] 000/050 VUs  4.0s/5s  2.00 iters/s
+
+running (18.0s), 000/050 VUs, 31 complete and 0 interrupted iterations
+warmup  ✓ [ 100% ] 000/050 VUs  10s      2.00 iters/s
+measure   [ 100% ] 000/050 VUs  5.0s/5s  2.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    dropped_iterations{scenario:measure}
+    ✓ 'count==0' count=0
+
+    v3_5xx
+    ✓ 'rate<0.001' rate=0.00%
+
+    v3_group_ms
+    ✓ 'p(99)<=300' p(99)=9.4ms
+
+    v3_group_success
+    ✓ 'rate>=0.95' rate=100.00%
+
+    v3_integrity
+    ✓ 'rate==1' rate=100.00%
+
+    v3_order_ms
+    ✓ 'p(99)<=300' p(99)=4.79ms
+
+    v3_pay_ms
+    ✓ 'p(99)<=1500' p(99)=314.76ms
+
+    v3_release_ms
+    ✓ 'p(99)<=200' p(99)=2.27ms
+
+    v3_technical_errors
+    ✓ 'rate<0.001' rate=0.00%
+
+    v3_tickets_ms
+    ✓ 'p(99)<=200' p(99)=2.26ms
+
+    v3_unexpected_4xx
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 173     9.600764/s
+    checks_succeeded...: 100.00% 173 out of 173
+    checks_failed......: 0.00%   0 out of 173
+
+    ✓ queue 200
+    ✓ group 201
+    ✓ полная группа
+    ✓ release 204
+    ✓ order 201
+    ✓ pay paid
+    ✓ ровно N билетов на выбранные места
+    ✓ повтор без новых мест
+
+    CUSTOM
+    v3_5xx.........................: 0.00%   0 out of 46
+    v3_group_ms....................: avg=8.18ms   p(50)=8.42ms   p(95)=9.32ms   p(99)=9.4ms    max=9.42ms  
+    v3_group_success...............: 100.00% 11 out of 11
+    v3_groups......................: 11      0.610453/s
+    v3_integrity...................: 100.00% 57 out of 57
+    v3_order_ms....................: avg=4.03ms   p(50)=3.93ms   p(95)=4.72ms   p(99)=4.79ms   max=4.81ms  
+    v3_paid_orders.................: 3       0.166487/s
+    v3_pay_ms......................: avg=311.95ms p(50)=313.22ms p(95)=314.64ms p(99)=314.76ms max=314.79ms
+    v3_release_ms..................: avg=1.65ms   p(50)=1.56ms   p(95)=2.26ms   p(99)=2.27ms   max=2.28ms  
+    v3_replay_ms...................: avg=952.08µs p(50)=952.08µs p(95)=952.08µs p(99)=952.08µs max=952.08µs
+    v3_seats.......................: 17      0.943428/s
+    v3_technical_errors............: 0.00%   0 out of 46
+    v3_tickets_ms..................: avg=1.81ms   p(50)=1.88ms   p(95)=2.23ms   p(99)=2.26ms   max=2.27ms  
+    v3_unexpected_4xx..............: 0.00%   0 out of 46
+
+    HTTP
+    http_req_duration..............: avg=22.06ms  p(50)=2.8ms    p(95)=307.82ms p(99)=316.55ms max=318.55ms
+      { expected_response:true }...: avg=22.06ms  p(50)=2.8ms    p(95)=307.82ms p(99)=316.55ms max=318.55ms
+    http_req_failed................: 0.00%   0 out of 141
+    http_reqs......................: 141     7.8249/s
+
+    EXECUTION
+    dropped_iterations.............: 0       0/s
+      { scenario:measure }.........: 0       0/s
+    iteration_duration.............: avg=99.4ms   p(50)=18.12ms  p(95)=343.35ms p(99)=347.92ms max=348.23ms
+    iterations.....................: 32      1.775864/s
+    vus............................: 0       min=0        max=0 
+    vus_max........................: 50      min=50       max=50
+
+    NETWORK
+    data_received..................: 66 kB   3.6 kB/s
+    data_sent......................: 34 kB   1.9 kB/s
+
+
+
+
+running (18.0s), 000/050 VUs, 32 complete and 0 interrupted iterations
+warmup  ✓ [ 100% ] 000/050 VUs  10s  2.00 iters/s
+measure ✓ [ 100% ] 000/050 VUs  5s   2.00 iters/s

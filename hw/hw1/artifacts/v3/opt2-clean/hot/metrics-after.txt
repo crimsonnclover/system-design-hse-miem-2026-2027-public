@@ -1,0 +1,1018 @@
+# HELP cache_ops_total Операции кэша карты зала: hit, miss, stale_write_skipped, invalidate, error.
+# TYPE cache_ops_total counter
+cache_ops_total{op="invalidate"} 6988
+# HELP db_pool_acquire_timeouts_total Сколько раз не дождались соединения (→ 503 db_busy).
+# TYPE db_pool_acquire_timeouts_total counter
+db_pool_acquire_timeouts_total 0
+# HELP db_pool_acquire_wait_seconds Ожидание свободного соединения в пуле pgx (закон Литтла: очередь переехала из БД в приложение).
+# TYPE db_pool_acquire_wait_seconds histogram
+db_pool_acquire_wait_seconds_bucket{le="0.001"} 22851
+db_pool_acquire_wait_seconds_bucket{le="0.005"} 22854
+db_pool_acquire_wait_seconds_bucket{le="0.01"} 22854
+db_pool_acquire_wait_seconds_bucket{le="0.025"} 22854
+db_pool_acquire_wait_seconds_bucket{le="0.05"} 22854
+db_pool_acquire_wait_seconds_bucket{le="0.1"} 22854
+db_pool_acquire_wait_seconds_bucket{le="0.25"} 22854
+db_pool_acquire_wait_seconds_bucket{le="0.5"} 22854
+db_pool_acquire_wait_seconds_bucket{le="1"} 22854
+db_pool_acquire_wait_seconds_bucket{le="2"} 22854
+db_pool_acquire_wait_seconds_bucket{le="5"} 22854
+db_pool_acquire_wait_seconds_bucket{le="+Inf"} 22854
+db_pool_acquire_wait_seconds_sum 0.18574599099999997
+db_pool_acquire_wait_seconds_count 22854
+# HELP db_query_duration_seconds Длительность SQL-запросов по имени запроса (комментарий /* name */ в начале SQL).
+# TYPE db_query_duration_seconds histogram
+db_query_duration_seconds_bucket{query="booking.count_active_holds",le="0.001"} 18
+db_query_duration_seconds_bucket{query="booking.count_active_holds",le="0.0025"} 18
+db_query_duration_seconds_bucket{query="booking.count_active_holds",le="0.005"} 18
+db_query_duration_seconds_bucket{query="booking.count_active_holds",le="0.01"} 18
+db_query_duration_seconds_bucket{query="booking.count_active_holds",le="0.025"} 18
+db_query_duration_seconds_bucket{query="booking.count_active_holds",le="0.05"} 18
+db_query_duration_seconds_bucket{query="booking.count_active_holds",le="0.1"} 18
+db_query_duration_seconds_bucket{query="booking.count_active_holds",le="0.25"} 18
+db_query_duration_seconds_bucket{query="booking.count_active_holds",le="0.5"} 18
+db_query_duration_seconds_bucket{query="booking.count_active_holds",le="1"} 18
+db_query_duration_seconds_bucket{query="booking.count_active_holds",le="2.5"} 18
+db_query_duration_seconds_bucket{query="booking.count_active_holds",le="+Inf"} 18
+db_query_duration_seconds_sum{query="booking.count_active_holds"} 0.006153878
+db_query_duration_seconds_count{query="booking.count_active_holds"} 18
+db_query_duration_seconds_bucket{query="booking.count_user_holds",le="0.001"} 1404
+db_query_duration_seconds_bucket{query="booking.count_user_holds",le="0.0025"} 1407
+db_query_duration_seconds_bucket{query="booking.count_user_holds",le="0.005"} 1407
+db_query_duration_seconds_bucket{query="booking.count_user_holds",le="0.01"} 1407
+db_query_duration_seconds_bucket{query="booking.count_user_holds",le="0.025"} 1407
+db_query_duration_seconds_bucket{query="booking.count_user_holds",le="0.05"} 1407
+db_query_duration_seconds_bucket{query="booking.count_user_holds",le="0.1"} 1407
+db_query_duration_seconds_bucket{query="booking.count_user_holds",le="0.25"} 1407
+db_query_duration_seconds_bucket{query="booking.count_user_holds",le="0.5"} 1407
+db_query_duration_seconds_bucket{query="booking.count_user_holds",le="1"} 1407
+db_query_duration_seconds_bucket{query="booking.count_user_holds",le="2.5"} 1407
+db_query_duration_seconds_bucket{query="booking.count_user_holds",le="+Inf"} 1407
+db_query_duration_seconds_sum{query="booking.count_user_holds"} 0.30062938600000005
+db_query_duration_seconds_count{query="booking.count_user_holds"} 1407
+db_query_duration_seconds_bucket{query="booking.expire_holds_batch",le="0.001"} 14
+db_query_duration_seconds_bucket{query="booking.expire_holds_batch",le="0.0025"} 15
+db_query_duration_seconds_bucket{query="booking.expire_holds_batch",le="0.005"} 18
+db_query_duration_seconds_bucket{query="booking.expire_holds_batch",le="0.01"} 18
+db_query_duration_seconds_bucket{query="booking.expire_holds_batch",le="0.025"} 18
+db_query_duration_seconds_bucket{query="booking.expire_holds_batch",le="0.05"} 18
+db_query_duration_seconds_bucket{query="booking.expire_holds_batch",le="0.1"} 18
+db_query_duration_seconds_bucket{query="booking.expire_holds_batch",le="0.25"} 18
+db_query_duration_seconds_bucket{query="booking.expire_holds_batch",le="0.5"} 18
+db_query_duration_seconds_bucket{query="booking.expire_holds_batch",le="1"} 18
+db_query_duration_seconds_bucket{query="booking.expire_holds_batch",le="2.5"} 18
+db_query_duration_seconds_bucket{query="booking.expire_holds_batch",le="+Inf"} 18
+db_query_duration_seconds_sum{query="booking.expire_holds_batch"} 0.019663542
+db_query_duration_seconds_count{query="booking.expire_holds_batch"} 18
+db_query_duration_seconds_bucket{query="booking.expire_orders",le="0.001"} 15
+db_query_duration_seconds_bucket{query="booking.expire_orders",le="0.0025"} 18
+db_query_duration_seconds_bucket{query="booking.expire_orders",le="0.005"} 18
+db_query_duration_seconds_bucket{query="booking.expire_orders",le="0.01"} 18
+db_query_duration_seconds_bucket{query="booking.expire_orders",le="0.025"} 18
+db_query_duration_seconds_bucket{query="booking.expire_orders",le="0.05"} 18
+db_query_duration_seconds_bucket{query="booking.expire_orders",le="0.1"} 18
+db_query_duration_seconds_bucket{query="booking.expire_orders",le="0.25"} 18
+db_query_duration_seconds_bucket{query="booking.expire_orders",le="0.5"} 18
+db_query_duration_seconds_bucket{query="booking.expire_orders",le="1"} 18
+db_query_duration_seconds_bucket{query="booking.expire_orders",le="2.5"} 18
+db_query_duration_seconds_bucket{query="booking.expire_orders",le="+Inf"} 18
+db_query_duration_seconds_sum{query="booking.expire_orders"} 0.013369833
+db_query_duration_seconds_count{query="booking.expire_orders"} 18
+db_query_duration_seconds_bucket{query="booking.find_group",le="0.001"} 2912
+db_query_duration_seconds_bucket{query="booking.find_group",le="0.0025"} 2945
+db_query_duration_seconds_bucket{query="booking.find_group",le="0.005"} 2948
+db_query_duration_seconds_bucket{query="booking.find_group",le="0.01"} 2948
+db_query_duration_seconds_bucket{query="booking.find_group",le="0.025"} 2948
+db_query_duration_seconds_bucket{query="booking.find_group",le="0.05"} 2948
+db_query_duration_seconds_bucket{query="booking.find_group",le="0.1"} 2948
+db_query_duration_seconds_bucket{query="booking.find_group",le="0.25"} 2948
+db_query_duration_seconds_bucket{query="booking.find_group",le="0.5"} 2948
+db_query_duration_seconds_bucket{query="booking.find_group",le="1"} 2948
+db_query_duration_seconds_bucket{query="booking.find_group",le="2.5"} 2948
+db_query_duration_seconds_bucket{query="booking.find_group",le="+Inf"} 2948
+db_query_duration_seconds_sum{query="booking.find_group"} 0.7748716449999992
+db_query_duration_seconds_count{query="booking.find_group"} 2948
+db_query_duration_seconds_bucket{query="booking.get_order",le="0.001"} 415
+db_query_duration_seconds_bucket{query="booking.get_order",le="0.0025"} 418
+db_query_duration_seconds_bucket{query="booking.get_order",le="0.005"} 418
+db_query_duration_seconds_bucket{query="booking.get_order",le="0.01"} 418
+db_query_duration_seconds_bucket{query="booking.get_order",le="0.025"} 418
+db_query_duration_seconds_bucket{query="booking.get_order",le="0.05"} 418
+db_query_duration_seconds_bucket{query="booking.get_order",le="0.1"} 418
+db_query_duration_seconds_bucket{query="booking.get_order",le="0.25"} 418
+db_query_duration_seconds_bucket{query="booking.get_order",le="0.5"} 418
+db_query_duration_seconds_bucket{query="booking.get_order",le="1"} 418
+db_query_duration_seconds_bucket{query="booking.get_order",le="2.5"} 418
+db_query_duration_seconds_bucket{query="booking.get_order",le="+Inf"} 418
+db_query_duration_seconds_sum{query="booking.get_order"} 0.13488624400000007
+db_query_duration_seconds_count{query="booking.get_order"} 418
+db_query_duration_seconds_bucket{query="booking.get_order_by_key",le="0.001"} 408
+db_query_duration_seconds_bucket{query="booking.get_order_by_key",le="0.0025"} 418
+db_query_duration_seconds_bucket{query="booking.get_order_by_key",le="0.005"} 418
+db_query_duration_seconds_bucket{query="booking.get_order_by_key",le="0.01"} 418
+db_query_duration_seconds_bucket{query="booking.get_order_by_key",le="0.025"} 418
+db_query_duration_seconds_bucket{query="booking.get_order_by_key",le="0.05"} 418
+db_query_duration_seconds_bucket{query="booking.get_order_by_key",le="0.1"} 418
+db_query_duration_seconds_bucket{query="booking.get_order_by_key",le="0.25"} 418
+db_query_duration_seconds_bucket{query="booking.get_order_by_key",le="0.5"} 418
+db_query_duration_seconds_bucket{query="booking.get_order_by_key",le="1"} 418
+db_query_duration_seconds_bucket{query="booking.get_order_by_key",le="2.5"} 418
+db_query_duration_seconds_bucket{query="booking.get_order_by_key",le="+Inf"} 418
+db_query_duration_seconds_sum{query="booking.get_order_by_key"} 0.15628317199999991
+db_query_duration_seconds_count{query="booking.get_order_by_key"} 418
+db_query_duration_seconds_bucket{query="booking.get_order_locked",le="0.001"} 835
+db_query_duration_seconds_bucket{query="booking.get_order_locked",le="0.0025"} 836
+db_query_duration_seconds_bucket{query="booking.get_order_locked",le="0.005"} 836
+db_query_duration_seconds_bucket{query="booking.get_order_locked",le="0.01"} 836
+db_query_duration_seconds_bucket{query="booking.get_order_locked",le="0.025"} 836
+db_query_duration_seconds_bucket{query="booking.get_order_locked",le="0.05"} 836
+db_query_duration_seconds_bucket{query="booking.get_order_locked",le="0.1"} 836
+db_query_duration_seconds_bucket{query="booking.get_order_locked",le="0.25"} 836
+db_query_duration_seconds_bucket{query="booking.get_order_locked",le="0.5"} 836
+db_query_duration_seconds_bucket{query="booking.get_order_locked",le="1"} 836
+db_query_duration_seconds_bucket{query="booking.get_order_locked",le="2.5"} 836
+db_query_duration_seconds_bucket{query="booking.get_order_locked",le="+Inf"} 836
+db_query_duration_seconds_sum{query="booking.get_order_locked"} 0.22870599700000008
+db_query_duration_seconds_count{query="booking.get_order_locked"} 836
+db_query_duration_seconds_bucket{query="booking.group_taken",le="0.001"} 2755
+db_query_duration_seconds_bucket{query="booking.group_taken",le="0.0025"} 2807
+db_query_duration_seconds_bucket{query="booking.group_taken",le="0.005"} 2808
+db_query_duration_seconds_bucket{query="booking.group_taken",le="0.01"} 2808
+db_query_duration_seconds_bucket{query="booking.group_taken",le="0.025"} 2808
+db_query_duration_seconds_bucket{query="booking.group_taken",le="0.05"} 2808
+db_query_duration_seconds_bucket{query="booking.group_taken",le="0.1"} 2808
+db_query_duration_seconds_bucket{query="booking.group_taken",le="0.25"} 2808
+db_query_duration_seconds_bucket{query="booking.group_taken",le="0.5"} 2808
+db_query_duration_seconds_bucket{query="booking.group_taken",le="1"} 2808
+db_query_duration_seconds_bucket{query="booking.group_taken",le="2.5"} 2808
+db_query_duration_seconds_bucket{query="booking.group_taken",le="+Inf"} 2808
+db_query_duration_seconds_sum{query="booking.group_taken"} 0.9688848830000001
+db_query_duration_seconds_count{query="booking.group_taken"} 2808
+db_query_duration_seconds_bucket{query="booking.holds_for_update",le="0.001"} 3697
+db_query_duration_seconds_bucket{query="booking.holds_for_update",le="0.0025"} 3703
+db_query_duration_seconds_bucket{query="booking.holds_for_update",le="0.005"} 3705
+db_query_duration_seconds_bucket{query="booking.holds_for_update",le="0.01"} 3706
+db_query_duration_seconds_bucket{query="booking.holds_for_update",le="0.025"} 3706
+db_query_duration_seconds_bucket{query="booking.holds_for_update",le="0.05"} 3706
+db_query_duration_seconds_bucket{query="booking.holds_for_update",le="0.1"} 3706
+db_query_duration_seconds_bucket{query="booking.holds_for_update",le="0.25"} 3706
+db_query_duration_seconds_bucket{query="booking.holds_for_update",le="0.5"} 3706
+db_query_duration_seconds_bucket{query="booking.holds_for_update",le="1"} 3706
+db_query_duration_seconds_bucket{query="booking.holds_for_update",le="2.5"} 3706
+db_query_duration_seconds_bucket{query="booking.holds_for_update",le="+Inf"} 3706
+db_query_duration_seconds_sum{query="booking.holds_for_update"} 0.8996514600000005
+db_query_duration_seconds_count{query="booking.holds_for_update"} 3706
+db_query_duration_seconds_bucket{query="booking.holds_in_open_orders",le="0.001"} 417
+db_query_duration_seconds_bucket{query="booking.holds_in_open_orders",le="0.0025"} 418
+db_query_duration_seconds_bucket{query="booking.holds_in_open_orders",le="0.005"} 418
+db_query_duration_seconds_bucket{query="booking.holds_in_open_orders",le="0.01"} 418
+db_query_duration_seconds_bucket{query="booking.holds_in_open_orders",le="0.025"} 418
+db_query_duration_seconds_bucket{query="booking.holds_in_open_orders",le="0.05"} 418
+db_query_duration_seconds_bucket{query="booking.holds_in_open_orders",le="0.1"} 418
+db_query_duration_seconds_bucket{query="booking.holds_in_open_orders",le="0.25"} 418
+db_query_duration_seconds_bucket{query="booking.holds_in_open_orders",le="0.5"} 418
+db_query_duration_seconds_bucket{query="booking.holds_in_open_orders",le="1"} 418
+db_query_duration_seconds_bucket{query="booking.holds_in_open_orders",le="2.5"} 418
+db_query_duration_seconds_bucket{query="booking.holds_in_open_orders",le="+Inf"} 418
+db_query_duration_seconds_sum{query="booking.holds_in_open_orders"} 0.10760629299999996
+db_query_duration_seconds_count{query="booking.holds_in_open_orders"} 418
+db_query_duration_seconds_bucket{query="booking.insert_group",le="0.001"} 1400
+db_query_duration_seconds_bucket{query="booking.insert_group",le="0.0025"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group",le="0.005"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group",le="0.01"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group",le="0.025"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group",le="0.05"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group",le="0.1"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group",le="0.25"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group",le="0.5"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group",le="1"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group",le="2.5"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group",le="+Inf"} 1401
+db_query_duration_seconds_sum{query="booking.insert_group"} 0.30838908700000034
+db_query_duration_seconds_count{query="booking.insert_group"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_holds",le="0.001"} 1398
+db_query_duration_seconds_bucket{query="booking.insert_group_holds",le="0.0025"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_holds",le="0.005"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_holds",le="0.01"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_holds",le="0.025"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_holds",le="0.05"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_holds",le="0.1"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_holds",le="0.25"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_holds",le="0.5"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_holds",le="1"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_holds",le="2.5"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_holds",le="+Inf"} 1401
+db_query_duration_seconds_sum{query="booking.insert_group_holds"} 0.48011843600000026
+db_query_duration_seconds_count{query="booking.insert_group_holds"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_items",le="0.001"} 1397
+db_query_duration_seconds_bucket{query="booking.insert_group_items",le="0.0025"} 1400
+db_query_duration_seconds_bucket{query="booking.insert_group_items",le="0.005"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_items",le="0.01"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_items",le="0.025"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_items",le="0.05"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_items",le="0.1"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_items",le="0.25"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_items",le="0.5"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_items",le="1"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_items",le="2.5"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_group_items",le="+Inf"} 1401
+db_query_duration_seconds_sum{query="booking.insert_group_items"} 0.41078320100000054
+db_query_duration_seconds_count{query="booking.insert_group_items"} 1401
+db_query_duration_seconds_bucket{query="booking.insert_order",le="0.001"} 417
+db_query_duration_seconds_bucket{query="booking.insert_order",le="0.0025"} 418
+db_query_duration_seconds_bucket{query="booking.insert_order",le="0.005"} 418
+db_query_duration_seconds_bucket{query="booking.insert_order",le="0.01"} 418
+db_query_duration_seconds_bucket{query="booking.insert_order",le="0.025"} 418
+db_query_duration_seconds_bucket{query="booking.insert_order",le="0.05"} 418
+db_query_duration_seconds_bucket{query="booking.insert_order",le="0.1"} 418
+db_query_duration_seconds_bucket{query="booking.insert_order",le="0.25"} 418
+db_query_duration_seconds_bucket{query="booking.insert_order",le="0.5"} 418
+db_query_duration_seconds_bucket{query="booking.insert_order",le="1"} 418
+db_query_duration_seconds_bucket{query="booking.insert_order",le="2.5"} 418
+db_query_duration_seconds_bucket{query="booking.insert_order",le="+Inf"} 418
+db_query_duration_seconds_sum{query="booking.insert_order"} 0.09131083300000004
+db_query_duration_seconds_count{query="booking.insert_order"} 418
+db_query_duration_seconds_bucket{query="booking.insert_order_item",le="0.001"} 1042
+db_query_duration_seconds_bucket{query="booking.insert_order_item",le="0.0025"} 1042
+db_query_duration_seconds_bucket{query="booking.insert_order_item",le="0.005"} 1042
+db_query_duration_seconds_bucket{query="booking.insert_order_item",le="0.01"} 1042
+db_query_duration_seconds_bucket{query="booking.insert_order_item",le="0.025"} 1042
+db_query_duration_seconds_bucket{query="booking.insert_order_item",le="0.05"} 1042
+db_query_duration_seconds_bucket{query="booking.insert_order_item",le="0.1"} 1042
+db_query_duration_seconds_bucket{query="booking.insert_order_item",le="0.25"} 1042
+db_query_duration_seconds_bucket{query="booking.insert_order_item",le="0.5"} 1042
+db_query_duration_seconds_bucket{query="booking.insert_order_item",le="1"} 1042
+db_query_duration_seconds_bucket{query="booking.insert_order_item",le="2.5"} 1042
+db_query_duration_seconds_bucket{query="booking.insert_order_item",le="+Inf"} 1042
+db_query_duration_seconds_sum{query="booking.insert_order_item"} 0.22090898199999998
+db_query_duration_seconds_count{query="booking.insert_order_item"} 1042
+db_query_duration_seconds_bucket{query="booking.list_user_orders",le="0.001"} 413
+db_query_duration_seconds_bucket{query="booking.list_user_orders",le="0.0025"} 416
+db_query_duration_seconds_bucket{query="booking.list_user_orders",le="0.005"} 416
+db_query_duration_seconds_bucket{query="booking.list_user_orders",le="0.01"} 418
+db_query_duration_seconds_bucket{query="booking.list_user_orders",le="0.025"} 418
+db_query_duration_seconds_bucket{query="booking.list_user_orders",le="0.05"} 418
+db_query_duration_seconds_bucket{query="booking.list_user_orders",le="0.1"} 418
+db_query_duration_seconds_bucket{query="booking.list_user_orders",le="0.25"} 418
+db_query_duration_seconds_bucket{query="booking.list_user_orders",le="0.5"} 418
+db_query_duration_seconds_bucket{query="booking.list_user_orders",le="1"} 418
+db_query_duration_seconds_bucket{query="booking.list_user_orders",le="2.5"} 418
+db_query_duration_seconds_bucket{query="booking.list_user_orders",le="+Inf"} 418
+db_query_duration_seconds_sum{query="booking.list_user_orders"} 0.16621095699999996
+db_query_duration_seconds_count{query="booking.list_user_orders"} 418
+db_query_duration_seconds_bucket{query="booking.lock_order",le="0.001"} 832
+db_query_duration_seconds_bucket{query="booking.lock_order",le="0.0025"} 835
+db_query_duration_seconds_bucket{query="booking.lock_order",le="0.005"} 835
+db_query_duration_seconds_bucket{query="booking.lock_order",le="0.01"} 836
+db_query_duration_seconds_bucket{query="booking.lock_order",le="0.025"} 836
+db_query_duration_seconds_bucket{query="booking.lock_order",le="0.05"} 836
+db_query_duration_seconds_bucket{query="booking.lock_order",le="0.1"} 836
+db_query_duration_seconds_bucket{query="booking.lock_order",le="0.25"} 836
+db_query_duration_seconds_bucket{query="booking.lock_order",le="0.5"} 836
+db_query_duration_seconds_bucket{query="booking.lock_order",le="1"} 836
+db_query_duration_seconds_bucket{query="booking.lock_order",le="2.5"} 836
+db_query_duration_seconds_bucket{query="booking.lock_order",le="+Inf"} 836
+db_query_duration_seconds_sum{query="booking.lock_order"} 0.15809364999999992
+db_query_duration_seconds_count{query="booking.lock_order"} 836
+db_query_duration_seconds_bucket{query="booking.lock_seat",le="0.001"} 3497
+db_query_duration_seconds_bucket{query="booking.lock_seat",le="0.0025"} 3507
+db_query_duration_seconds_bucket{query="booking.lock_seat",le="0.005"} 3508
+db_query_duration_seconds_bucket{query="booking.lock_seat",le="0.01"} 3510
+db_query_duration_seconds_bucket{query="booking.lock_seat",le="0.025"} 3510
+db_query_duration_seconds_bucket{query="booking.lock_seat",le="0.05"} 3510
+db_query_duration_seconds_bucket{query="booking.lock_seat",le="0.1"} 3510
+db_query_duration_seconds_bucket{query="booking.lock_seat",le="0.25"} 3510
+db_query_duration_seconds_bucket{query="booking.lock_seat",le="0.5"} 3510
+db_query_duration_seconds_bucket{query="booking.lock_seat",le="1"} 3510
+db_query_duration_seconds_bucket{query="booking.lock_seat",le="2.5"} 3510
+db_query_duration_seconds_bucket{query="booking.lock_seat",le="+Inf"} 3510
+db_query_duration_seconds_sum{query="booking.lock_seat"} 0.6057106700000008
+db_query_duration_seconds_count{query="booking.lock_seat"} 3510
+db_query_duration_seconds_bucket{query="booking.lock_user",le="0.001"} 1404
+db_query_duration_seconds_bucket{query="booking.lock_user",le="0.0025"} 1407
+db_query_duration_seconds_bucket{query="booking.lock_user",le="0.005"} 1407
+db_query_duration_seconds_bucket{query="booking.lock_user",le="0.01"} 1407
+db_query_duration_seconds_bucket{query="booking.lock_user",le="0.025"} 1407
+db_query_duration_seconds_bucket{query="booking.lock_user",le="0.05"} 1407
+db_query_duration_seconds_bucket{query="booking.lock_user",le="0.1"} 1407
+db_query_duration_seconds_bucket{query="booking.lock_user",le="0.25"} 1407
+db_query_duration_seconds_bucket{query="booking.lock_user",le="0.5"} 1407
+db_query_duration_seconds_bucket{query="booking.lock_user",le="1"} 1407
+db_query_duration_seconds_bucket{query="booking.lock_user",le="2.5"} 1407
+db_query_duration_seconds_bucket{query="booking.lock_user",le="+Inf"} 1407
+db_query_duration_seconds_sum{query="booking.lock_user"} 0.24371306700000023
+db_query_duration_seconds_count{query="booking.lock_user"} 1407
+db_query_duration_seconds_bucket{query="booking.update_hold",le="0.001"} 3481
+db_query_duration_seconds_bucket{query="booking.update_hold",le="0.0025"} 3493
+db_query_duration_seconds_bucket{query="booking.update_hold",le="0.005"} 3493
+db_query_duration_seconds_bucket{query="booking.update_hold",le="0.01"} 3494
+db_query_duration_seconds_bucket{query="booking.update_hold",le="0.025"} 3494
+db_query_duration_seconds_bucket{query="booking.update_hold",le="0.05"} 3494
+db_query_duration_seconds_bucket{query="booking.update_hold",le="0.1"} 3494
+db_query_duration_seconds_bucket{query="booking.update_hold",le="0.25"} 3494
+db_query_duration_seconds_bucket{query="booking.update_hold",le="0.5"} 3494
+db_query_duration_seconds_bucket{query="booking.update_hold",le="1"} 3494
+db_query_duration_seconds_bucket{query="booking.update_hold",le="2.5"} 3494
+db_query_duration_seconds_bucket{query="booking.update_hold",le="+Inf"} 3494
+db_query_duration_seconds_sum{query="booking.update_hold"} 0.7464173459999989
+db_query_duration_seconds_count{query="booking.update_hold"} 3494
+db_query_duration_seconds_bucket{query="booking.update_order",le="0.001"} 416
+db_query_duration_seconds_bucket{query="booking.update_order",le="0.0025"} 417
+db_query_duration_seconds_bucket{query="booking.update_order",le="0.005"} 418
+db_query_duration_seconds_bucket{query="booking.update_order",le="0.01"} 418
+db_query_duration_seconds_bucket{query="booking.update_order",le="0.025"} 418
+db_query_duration_seconds_bucket{query="booking.update_order",le="0.05"} 418
+db_query_duration_seconds_bucket{query="booking.update_order",le="0.1"} 418
+db_query_duration_seconds_bucket{query="booking.update_order",le="0.25"} 418
+db_query_duration_seconds_bucket{query="booking.update_order",le="0.5"} 418
+db_query_duration_seconds_bucket{query="booking.update_order",le="1"} 418
+db_query_duration_seconds_bucket{query="booking.update_order",le="2.5"} 418
+db_query_duration_seconds_bucket{query="booking.update_order",le="+Inf"} 418
+db_query_duration_seconds_sum{query="booking.update_order"} 0.08286398899999999
+db_query_duration_seconds_count{query="booking.update_order"} 418
+db_query_duration_seconds_bucket{query="catalog.bump_sector_version",le="0.001"} 6015
+db_query_duration_seconds_bucket{query="catalog.bump_sector_version",le="0.0025"} 6969
+db_query_duration_seconds_bucket{query="catalog.bump_sector_version",le="0.005"} 6983
+db_query_duration_seconds_bucket{query="catalog.bump_sector_version",le="0.01"} 6988
+db_query_duration_seconds_bucket{query="catalog.bump_sector_version",le="0.025"} 6988
+db_query_duration_seconds_bucket{query="catalog.bump_sector_version",le="0.05"} 6988
+db_query_duration_seconds_bucket{query="catalog.bump_sector_version",le="0.1"} 6988
+db_query_duration_seconds_bucket{query="catalog.bump_sector_version",le="0.25"} 6988
+db_query_duration_seconds_bucket{query="catalog.bump_sector_version",le="0.5"} 6988
+db_query_duration_seconds_bucket{query="catalog.bump_sector_version",le="1"} 6988
+db_query_duration_seconds_bucket{query="catalog.bump_sector_version",le="2.5"} 6988
+db_query_duration_seconds_bucket{query="catalog.bump_sector_version",le="+Inf"} 6988
+db_query_duration_seconds_sum{query="catalog.bump_sector_version"} 3.5571607689999927
+db_query_duration_seconds_count{query="catalog.bump_sector_version"} 6988
+db_query_duration_seconds_bucket{query="catalog.get_event",le="0.001"} 2791
+db_query_duration_seconds_bucket{query="catalog.get_event",le="0.0025"} 2798
+db_query_duration_seconds_bucket{query="catalog.get_event",le="0.005"} 2802
+db_query_duration_seconds_bucket{query="catalog.get_event",le="0.01"} 2802
+db_query_duration_seconds_bucket{query="catalog.get_event",le="0.025"} 2802
+db_query_duration_seconds_bucket{query="catalog.get_event",le="0.05"} 2802
+db_query_duration_seconds_bucket{query="catalog.get_event",le="0.1"} 2802
+db_query_duration_seconds_bucket{query="catalog.get_event",le="0.25"} 2802
+db_query_duration_seconds_bucket{query="catalog.get_event",le="0.5"} 2802
+db_query_duration_seconds_bucket{query="catalog.get_event",le="1"} 2802
+db_query_duration_seconds_bucket{query="catalog.get_event",le="2.5"} 2802
+db_query_duration_seconds_bucket{query="catalog.get_event",le="+Inf"} 2802
+db_query_duration_seconds_sum{query="catalog.get_event"} 0.639328494
+db_query_duration_seconds_count{query="catalog.get_event"} 2802
+db_query_duration_seconds_bucket{query="catalog.get_sector",le="0.001"} 2
+db_query_duration_seconds_bucket{query="catalog.get_sector",le="0.0025"} 2
+db_query_duration_seconds_bucket{query="catalog.get_sector",le="0.005"} 2
+db_query_duration_seconds_bucket{query="catalog.get_sector",le="0.01"} 2
+db_query_duration_seconds_bucket{query="catalog.get_sector",le="0.025"} 2
+db_query_duration_seconds_bucket{query="catalog.get_sector",le="0.05"} 2
+db_query_duration_seconds_bucket{query="catalog.get_sector",le="0.1"} 2
+db_query_duration_seconds_bucket{query="catalog.get_sector",le="0.25"} 2
+db_query_duration_seconds_bucket{query="catalog.get_sector",le="0.5"} 2
+db_query_duration_seconds_bucket{query="catalog.get_sector",le="1"} 2
+db_query_duration_seconds_bucket{query="catalog.get_sector",le="2.5"} 2
+db_query_duration_seconds_bucket{query="catalog.get_sector",le="+Inf"} 2
+db_query_duration_seconds_sum{query="catalog.get_sector"} 0.000809667
+db_query_duration_seconds_count{query="catalog.get_sector"} 2
+db_query_duration_seconds_bucket{query="catalog.projection_delete",le="0.001"} 2449
+db_query_duration_seconds_bucket{query="catalog.projection_delete",le="0.0025"} 2452
+db_query_duration_seconds_bucket{query="catalog.projection_delete",le="0.005"} 2452
+db_query_duration_seconds_bucket{query="catalog.projection_delete",le="0.01"} 2452
+db_query_duration_seconds_bucket{query="catalog.projection_delete",le="0.025"} 2452
+db_query_duration_seconds_bucket{query="catalog.projection_delete",le="0.05"} 2452
+db_query_duration_seconds_bucket{query="catalog.projection_delete",le="0.1"} 2452
+db_query_duration_seconds_bucket{query="catalog.projection_delete",le="0.25"} 2452
+db_query_duration_seconds_bucket{query="catalog.projection_delete",le="0.5"} 2452
+db_query_duration_seconds_bucket{query="catalog.projection_delete",le="1"} 2452
+db_query_duration_seconds_bucket{query="catalog.projection_delete",le="2.5"} 2452
+db_query_duration_seconds_bucket{query="catalog.projection_delete",le="+Inf"} 2452
+db_query_duration_seconds_sum{query="catalog.projection_delete"} 0.43904623000000026
+db_query_duration_seconds_count{query="catalog.projection_delete"} 2452
+db_query_duration_seconds_bucket{query="catalog.projection_upsert",le="0.001"} 4532
+db_query_duration_seconds_bucket{query="catalog.projection_upsert",le="0.0025"} 4535
+db_query_duration_seconds_bucket{query="catalog.projection_upsert",le="0.005"} 4536
+db_query_duration_seconds_bucket{query="catalog.projection_upsert",le="0.01"} 4536
+db_query_duration_seconds_bucket{query="catalog.projection_upsert",le="0.025"} 4536
+db_query_duration_seconds_bucket{query="catalog.projection_upsert",le="0.05"} 4536
+db_query_duration_seconds_bucket{query="catalog.projection_upsert",le="0.1"} 4536
+db_query_duration_seconds_bucket{query="catalog.projection_upsert",le="0.25"} 4536
+db_query_duration_seconds_bucket{query="catalog.projection_upsert",le="0.5"} 4536
+db_query_duration_seconds_bucket{query="catalog.projection_upsert",le="1"} 4536
+db_query_duration_seconds_bucket{query="catalog.projection_upsert",le="2.5"} 4536
+db_query_duration_seconds_bucket{query="catalog.projection_upsert",le="+Inf"} 4536
+db_query_duration_seconds_sum{query="catalog.projection_upsert"} 0.9223346620000008
+db_query_duration_seconds_count{query="catalog.projection_upsert"} 4536
+db_query_duration_seconds_bucket{query="catalog.seat_sector",le="0.001"} 6974
+db_query_duration_seconds_bucket{query="catalog.seat_sector",le="0.0025"} 6986
+db_query_duration_seconds_bucket{query="catalog.seat_sector",le="0.005"} 6987
+db_query_duration_seconds_bucket{query="catalog.seat_sector",le="0.01"} 6988
+db_query_duration_seconds_bucket{query="catalog.seat_sector",le="0.025"} 6988
+db_query_duration_seconds_bucket{query="catalog.seat_sector",le="0.05"} 6988
+db_query_duration_seconds_bucket{query="catalog.seat_sector",le="0.1"} 6988
+db_query_duration_seconds_bucket{query="catalog.seat_sector",le="0.25"} 6988
+db_query_duration_seconds_bucket{query="catalog.seat_sector",le="0.5"} 6988
+db_query_duration_seconds_bucket{query="catalog.seat_sector",le="1"} 6988
+db_query_duration_seconds_bucket{query="catalog.seat_sector",le="2.5"} 6988
+db_query_duration_seconds_bucket{query="catalog.seat_sector",le="+Inf"} 6988
+db_query_duration_seconds_sum{query="catalog.seat_sector"} 1.2871949419999984
+db_query_duration_seconds_count{query="catalog.seat_sector"} 6988
+db_query_duration_seconds_bucket{query="catalog.seats_by_sector",le="0.001"} 2
+db_query_duration_seconds_bucket{query="catalog.seats_by_sector",le="0.0025"} 2
+db_query_duration_seconds_bucket{query="catalog.seats_by_sector",le="0.005"} 2
+db_query_duration_seconds_bucket{query="catalog.seats_by_sector",le="0.01"} 2
+db_query_duration_seconds_bucket{query="catalog.seats_by_sector",le="0.025"} 2
+db_query_duration_seconds_bucket{query="catalog.seats_by_sector",le="0.05"} 2
+db_query_duration_seconds_bucket{query="catalog.seats_by_sector",le="0.1"} 2
+db_query_duration_seconds_bucket{query="catalog.seats_by_sector",le="0.25"} 2
+db_query_duration_seconds_bucket{query="catalog.seats_by_sector",le="0.5"} 2
+db_query_duration_seconds_bucket{query="catalog.seats_by_sector",le="1"} 2
+db_query_duration_seconds_bucket{query="catalog.seats_by_sector",le="2.5"} 2
+db_query_duration_seconds_bucket{query="catalog.seats_by_sector",le="+Inf"} 2
+db_query_duration_seconds_sum{query="catalog.seats_by_sector"} 0.001771833
+db_query_duration_seconds_count{query="catalog.seats_by_sector"} 2
+db_query_duration_seconds_bucket{query="outbox.insert",le="0.001"} 416
+db_query_duration_seconds_bucket{query="outbox.insert",le="0.0025"} 418
+db_query_duration_seconds_bucket{query="outbox.insert",le="0.005"} 418
+db_query_duration_seconds_bucket{query="outbox.insert",le="0.01"} 418
+db_query_duration_seconds_bucket{query="outbox.insert",le="0.025"} 418
+db_query_duration_seconds_bucket{query="outbox.insert",le="0.05"} 418
+db_query_duration_seconds_bucket{query="outbox.insert",le="0.1"} 418
+db_query_duration_seconds_bucket{query="outbox.insert",le="0.25"} 418
+db_query_duration_seconds_bucket{query="outbox.insert",le="0.5"} 418
+db_query_duration_seconds_bucket{query="outbox.insert",le="1"} 418
+db_query_duration_seconds_bucket{query="outbox.insert",le="2.5"} 418
+db_query_duration_seconds_bucket{query="outbox.insert",le="+Inf"} 418
+db_query_duration_seconds_sum{query="outbox.insert"} 0.08668153600000007
+db_query_duration_seconds_count{query="outbox.insert"} 418
+db_query_duration_seconds_bucket{query="payment.get_by_key",le="0.001"} 418
+db_query_duration_seconds_bucket{query="payment.get_by_key",le="0.0025"} 418
+db_query_duration_seconds_bucket{query="payment.get_by_key",le="0.005"} 418
+db_query_duration_seconds_bucket{query="payment.get_by_key",le="0.01"} 418
+db_query_duration_seconds_bucket{query="payment.get_by_key",le="0.025"} 418
+db_query_duration_seconds_bucket{query="payment.get_by_key",le="0.05"} 418
+db_query_duration_seconds_bucket{query="payment.get_by_key",le="0.1"} 418
+db_query_duration_seconds_bucket{query="payment.get_by_key",le="0.25"} 418
+db_query_duration_seconds_bucket{query="payment.get_by_key",le="0.5"} 418
+db_query_duration_seconds_bucket{query="payment.get_by_key",le="1"} 418
+db_query_duration_seconds_bucket{query="payment.get_by_key",le="2.5"} 418
+db_query_duration_seconds_bucket{query="payment.get_by_key",le="+Inf"} 418
+db_query_duration_seconds_sum{query="payment.get_by_key"} 0.07972045599999994
+db_query_duration_seconds_count{query="payment.get_by_key"} 418
+db_query_duration_seconds_bucket{query="payment.insert",le="0.001"} 410
+db_query_duration_seconds_bucket{query="payment.insert",le="0.0025"} 414
+db_query_duration_seconds_bucket{query="payment.insert",le="0.005"} 417
+db_query_duration_seconds_bucket{query="payment.insert",le="0.01"} 418
+db_query_duration_seconds_bucket{query="payment.insert",le="0.025"} 418
+db_query_duration_seconds_bucket{query="payment.insert",le="0.05"} 418
+db_query_duration_seconds_bucket{query="payment.insert",le="0.1"} 418
+db_query_duration_seconds_bucket{query="payment.insert",le="0.25"} 418
+db_query_duration_seconds_bucket{query="payment.insert",le="0.5"} 418
+db_query_duration_seconds_bucket{query="payment.insert",le="1"} 418
+db_query_duration_seconds_bucket{query="payment.insert",le="2.5"} 418
+db_query_duration_seconds_bucket{query="payment.insert",le="+Inf"} 418
+db_query_duration_seconds_sum{query="payment.insert"} 0.17233882500000006
+db_query_duration_seconds_count{query="payment.insert"} 418
+db_query_duration_seconds_bucket{query="queue.insert_admission",le="0.001"} 1389
+db_query_duration_seconds_bucket{query="queue.insert_admission",le="0.0025"} 1398
+db_query_duration_seconds_bucket{query="queue.insert_admission",le="0.005"} 1398
+db_query_duration_seconds_bucket{query="queue.insert_admission",le="0.01"} 1399
+db_query_duration_seconds_bucket{query="queue.insert_admission",le="0.025"} 1401
+db_query_duration_seconds_bucket{query="queue.insert_admission",le="0.05"} 1401
+db_query_duration_seconds_bucket{query="queue.insert_admission",le="0.1"} 1401
+db_query_duration_seconds_bucket{query="queue.insert_admission",le="0.25"} 1401
+db_query_duration_seconds_bucket{query="queue.insert_admission",le="0.5"} 1401
+db_query_duration_seconds_bucket{query="queue.insert_admission",le="1"} 1401
+db_query_duration_seconds_bucket{query="queue.insert_admission",le="2.5"} 1401
+db_query_duration_seconds_bucket{query="queue.insert_admission",le="+Inf"} 1401
+db_query_duration_seconds_sum{query="queue.insert_admission"} 0.6099005449999999
+db_query_duration_seconds_count{query="queue.insert_admission"} 1401
+db_query_duration_seconds_bucket{query="ticketing.insert",le="0.001"} 1030
+db_query_duration_seconds_bucket{query="ticketing.insert",le="0.0025"} 1039
+db_query_duration_seconds_bucket{query="ticketing.insert",le="0.005"} 1042
+db_query_duration_seconds_bucket{query="ticketing.insert",le="0.01"} 1042
+db_query_duration_seconds_bucket{query="ticketing.insert",le="0.025"} 1042
+db_query_duration_seconds_bucket{query="ticketing.insert",le="0.05"} 1042
+db_query_duration_seconds_bucket{query="ticketing.insert",le="0.1"} 1042
+db_query_duration_seconds_bucket{query="ticketing.insert",le="0.25"} 1042
+db_query_duration_seconds_bucket{query="ticketing.insert",le="0.5"} 1042
+db_query_duration_seconds_bucket{query="ticketing.insert",le="1"} 1042
+db_query_duration_seconds_bucket{query="ticketing.insert",le="2.5"} 1042
+db_query_duration_seconds_bucket{query="ticketing.insert",le="+Inf"} 1042
+db_query_duration_seconds_sum{query="ticketing.insert"} 0.3736563160000003
+db_query_duration_seconds_count{query="ticketing.insert"} 1042
+db_query_duration_seconds_bucket{query="ticketing.list_by_orders",le="0.001"} 416
+db_query_duration_seconds_bucket{query="ticketing.list_by_orders",le="0.0025"} 417
+db_query_duration_seconds_bucket{query="ticketing.list_by_orders",le="0.005"} 417
+db_query_duration_seconds_bucket{query="ticketing.list_by_orders",le="0.01"} 418
+db_query_duration_seconds_bucket{query="ticketing.list_by_orders",le="0.025"} 418
+db_query_duration_seconds_bucket{query="ticketing.list_by_orders",le="0.05"} 418
+db_query_duration_seconds_bucket{query="ticketing.list_by_orders",le="0.1"} 418
+db_query_duration_seconds_bucket{query="ticketing.list_by_orders",le="0.25"} 418
+db_query_duration_seconds_bucket{query="ticketing.list_by_orders",le="0.5"} 418
+db_query_duration_seconds_bucket{query="ticketing.list_by_orders",le="1"} 418
+db_query_duration_seconds_bucket{query="ticketing.list_by_orders",le="2.5"} 418
+db_query_duration_seconds_bucket{query="ticketing.list_by_orders",le="+Inf"} 418
+db_query_duration_seconds_sum{query="ticketing.list_by_orders"} 0.10851758100000003
+db_query_duration_seconds_count{query="ticketing.list_by_orders"} 418
+db_query_duration_seconds_bucket{query="unnamed",le="0.001"} 24132
+db_query_duration_seconds_bucket{query="unnamed",le="0.0025"} 24192
+db_query_duration_seconds_bucket{query="unnamed",le="0.005"} 24200
+db_query_duration_seconds_bucket{query="unnamed",le="0.01"} 24202
+db_query_duration_seconds_bucket{query="unnamed",le="0.025"} 24202
+db_query_duration_seconds_bucket{query="unnamed",le="0.05"} 24202
+db_query_duration_seconds_bucket{query="unnamed",le="0.1"} 24202
+db_query_duration_seconds_bucket{query="unnamed",le="0.25"} 24202
+db_query_duration_seconds_bucket{query="unnamed",le="0.5"} 24202
+db_query_duration_seconds_bucket{query="unnamed",le="1"} 24202
+db_query_duration_seconds_bucket{query="unnamed",le="2.5"} 24202
+db_query_duration_seconds_bucket{query="unnamed",le="+Inf"} 24202
+db_query_duration_seconds_sum{query="unnamed"} 5.818067599999985
+db_query_duration_seconds_count{query="unnamed"} 24202
+# HELP eventbus_dropped_total События, отброшенные из-за переполнения буфера шины (проекция догонит по TTL/backfill).
+# TYPE eventbus_dropped_total counter
+eventbus_dropped_total 0
+# HELP eventbus_published_total События, опубликованные в in-process шину, по топику.
+# TYPE eventbus_published_total counter
+eventbus_published_total{topic="booking.seat_state"} 6988
+# HELP eventbus_queue_depth Текущая глубина буфера шины событий.
+# TYPE eventbus_queue_depth gauge
+eventbus_queue_depth 0
+# HELP expirer_batch_size Размер батча expirer (строк за один UPDATE … SKIP LOCKED).
+# TYPE expirer_batch_size histogram
+expirer_batch_size_bucket{le="1"} 18
+expirer_batch_size_bucket{le="10"} 18
+expirer_batch_size_bucket{le="50"} 18
+expirer_batch_size_bucket{le="100"} 18
+expirer_batch_size_bucket{le="250"} 18
+expirer_batch_size_bucket{le="500"} 18
+expirer_batch_size_bucket{le="+Inf"} 18
+expirer_batch_size_sum 0
+expirer_batch_size_count 18
+# HELP go_gc_cleanups_executed_cleanups_total Approximate total count of cleanup functions (created by runtime.AddCleanup) executed by the runtime. Subtract /gc/cleanups/queued:cleanups to approximate cleanup queue length. Useful for detecting slow cleanups holding up the queue. Sourced from /gc/cleanups/executed:cleanups.
+# TYPE go_gc_cleanups_executed_cleanups_total counter
+go_gc_cleanups_executed_cleanups_total 0
+# HELP go_gc_cleanups_queued_cleanups_total Approximate total count of cleanup functions (created by runtime.AddCleanup) queued by the runtime for execution. Subtract from /gc/cleanups/executed:cleanups to approximate cleanup queue length. Useful for detecting slow cleanups holding up the queue. Sourced from /gc/cleanups/queued:cleanups.
+# TYPE go_gc_cleanups_queued_cleanups_total counter
+go_gc_cleanups_queued_cleanups_total 0
+# HELP go_gc_cycles_automatic_gc_cycles_total Count of completed GC cycles generated by the Go runtime. Sourced from /gc/cycles/automatic:gc-cycles.
+# TYPE go_gc_cycles_automatic_gc_cycles_total counter
+go_gc_cycles_automatic_gc_cycles_total 100
+# HELP go_gc_cycles_forced_gc_cycles_total Count of completed GC cycles forced by the application. Sourced from /gc/cycles/forced:gc-cycles.
+# TYPE go_gc_cycles_forced_gc_cycles_total counter
+go_gc_cycles_forced_gc_cycles_total 0
+# HELP go_gc_cycles_total_gc_cycles_total Count of all completed GC cycles. Sourced from /gc/cycles/total:gc-cycles.
+# TYPE go_gc_cycles_total_gc_cycles_total counter
+go_gc_cycles_total_gc_cycles_total 100
+# HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
+# TYPE go_gc_duration_seconds summary
+go_gc_duration_seconds{quantile="0"} 1.1333e-05
+go_gc_duration_seconds{quantile="0.25"} 8.2708e-05
+go_gc_duration_seconds{quantile="0.5"} 0.000385709
+go_gc_duration_seconds{quantile="0.75"} 0.000666458
+go_gc_duration_seconds{quantile="1"} 0.001147208
+go_gc_duration_seconds_sum 0.041216539
+go_gc_duration_seconds_count 100
+# HELP go_gc_finalizers_executed_finalizers_total Total count of finalizer functions (created by runtime.SetFinalizer) executed by the runtime. Subtract /gc/finalizers/queued:finalizers to approximate finalizer queue length. Useful for detecting finalizers overwhelming the queue, either by being too slow, or by there being too many of them. Sourced from /gc/finalizers/executed:finalizers.
+# TYPE go_gc_finalizers_executed_finalizers_total counter
+go_gc_finalizers_executed_finalizers_total 0
+# HELP go_gc_finalizers_queued_finalizers_total Total count of finalizer functions (created by runtime.SetFinalizer) and queued by the runtime for execution. Subtract from /gc/finalizers/executed:finalizers to approximate finalizer queue length. Useful for detecting slow finalizers holding up the queue. Sourced from /gc/finalizers/queued:finalizers.
+# TYPE go_gc_finalizers_queued_finalizers_total counter
+go_gc_finalizers_queued_finalizers_total 0
+# HELP go_gc_gogc_percent Heap size target percentage configured by the user, otherwise 100. This value is set by the GOGC environment variable, and the runtime/debug.SetGCPercent function. Sourced from /gc/gogc:percent.
+# TYPE go_gc_gogc_percent gauge
+go_gc_gogc_percent 100
+# HELP go_gc_gomemlimit_bytes Go runtime memory limit configured by the user, otherwise math.MaxInt64. This value is set by the GOMEMLIMIT environment variable, and the runtime/debug.SetMemoryLimit function. Sourced from /gc/gomemlimit:bytes.
+# TYPE go_gc_gomemlimit_bytes gauge
+go_gc_gomemlimit_bytes 4.6137344e+08
+# HELP go_gc_heap_allocs_by_size_bytes Distribution of heap allocations by approximate size. Bucket counts increase monotonically. Note that this does not include tiny objects as defined by /gc/heap/tiny/allocs:objects, only tiny blocks. Sourced from /gc/heap/allocs-by-size:bytes.
+# TYPE go_gc_heap_allocs_by_size_bytes histogram
+go_gc_heap_allocs_by_size_bytes_bucket{le="8.999999999999998"} 54406
+go_gc_heap_allocs_by_size_bytes_bucket{le="24.999999999999996"} 3.912562e+06
+go_gc_heap_allocs_by_size_bytes_bucket{le="64.99999999999999"} 5.965584e+06
+go_gc_heap_allocs_by_size_bytes_bucket{le="144.99999999999997"} 6.823637e+06
+go_gc_heap_allocs_by_size_bytes_bucket{le="320.99999999999994"} 7.099501e+06
+go_gc_heap_allocs_by_size_bytes_bucket{le="704.9999999999999"} 7.309466e+06
+go_gc_heap_allocs_by_size_bytes_bucket{le="1536.9999999999998"} 7.32575e+06
+go_gc_heap_allocs_by_size_bytes_bucket{le="3200.9999999999995"} 7.331582e+06
+go_gc_heap_allocs_by_size_bytes_bucket{le="6528.999999999999"} 7.337176e+06
+go_gc_heap_allocs_by_size_bytes_bucket{le="13568.999999999998"} 7.346456e+06
+go_gc_heap_allocs_by_size_bytes_bucket{le="27264.999999999996"} 7.348831e+06
+go_gc_heap_allocs_by_size_bytes_bucket{le="+Inf"} 7.351783e+06
+go_gc_heap_allocs_by_size_bytes_sum 8.3751444e+08
+go_gc_heap_allocs_by_size_bytes_count 7.351783e+06
+# HELP go_gc_heap_allocs_bytes_total Cumulative sum of memory allocated to the heap by the application. Sourced from /gc/heap/allocs:bytes.
+# TYPE go_gc_heap_allocs_bytes_total counter
+go_gc_heap_allocs_bytes_total 8.3751444e+08
+# HELP go_gc_heap_allocs_objects_total Cumulative count of heap allocations triggered by the application. Note that this does not include tiny objects as defined by /gc/heap/tiny/allocs:objects, only tiny blocks. Sourced from /gc/heap/allocs:objects.
+# TYPE go_gc_heap_allocs_objects_total counter
+go_gc_heap_allocs_objects_total 7.351783e+06
+# HELP go_gc_heap_frees_by_size_bytes Distribution of freed heap allocations by approximate size. Bucket counts increase monotonically. Note that this does not include tiny objects as defined by /gc/heap/tiny/allocs:objects, only tiny blocks. Sourced from /gc/heap/frees-by-size:bytes.
+# TYPE go_gc_heap_frees_by_size_bytes histogram
+go_gc_heap_frees_by_size_bytes_bucket{le="8.999999999999998"} 53903
+go_gc_heap_frees_by_size_bytes_bucket{le="24.999999999999996"} 3.887066e+06
+go_gc_heap_frees_by_size_bytes_bucket{le="64.99999999999999"} 5.920654e+06
+go_gc_heap_frees_by_size_bytes_bucket{le="144.99999999999997"} 6.768798e+06
+go_gc_heap_frees_by_size_bytes_bucket{le="320.99999999999994"} 7.041963e+06
+go_gc_heap_frees_by_size_bytes_bucket{le="704.9999999999999"} 7.250096e+06
+go_gc_heap_frees_by_size_bytes_bucket{le="1536.9999999999998"} 7.266135e+06
+go_gc_heap_frees_by_size_bytes_bucket{le="3200.9999999999995"} 7.271862e+06
+go_gc_heap_frees_by_size_bytes_bucket{le="6528.999999999999"} 7.277317e+06
+go_gc_heap_frees_by_size_bytes_bucket{le="13568.999999999998"} 7.286578e+06
+go_gc_heap_frees_by_size_bytes_bucket{le="27264.999999999996"} 7.288925e+06
+go_gc_heap_frees_by_size_bytes_bucket{le="+Inf"} 7.291848e+06
+go_gc_heap_frees_by_size_bytes_sum 8.24448152e+08
+go_gc_heap_frees_by_size_bytes_count 7.291848e+06
+# HELP go_gc_heap_frees_bytes_total Cumulative sum of heap memory freed by the garbage collector. Sourced from /gc/heap/frees:bytes.
+# TYPE go_gc_heap_frees_bytes_total counter
+go_gc_heap_frees_bytes_total 8.24448152e+08
+# HELP go_gc_heap_frees_objects_total Cumulative count of heap allocations whose storage was freed by the garbage collector. Note that this does not include tiny objects as defined by /gc/heap/tiny/allocs:objects, only tiny blocks. Sourced from /gc/heap/frees:objects.
+# TYPE go_gc_heap_frees_objects_total counter
+go_gc_heap_frees_objects_total 7.291848e+06
+# HELP go_gc_heap_goal_bytes Heap size target for the end of the GC cycle. Sourced from /gc/heap/goal:bytes.
+# TYPE go_gc_heap_goal_bytes gauge
+go_gc_heap_goal_bytes 2.0919082e+07
+# HELP go_gc_heap_live_bytes Heap memory occupied by live objects that were marked by the previous GC. Sourced from /gc/heap/live:bytes.
+# TYPE go_gc_heap_live_bytes gauge
+go_gc_heap_live_bytes 1.0203072e+07
+# HELP go_gc_heap_objects_objects Number of objects, live or unswept, occupying heap memory. Sourced from /gc/heap/objects:objects.
+# TYPE go_gc_heap_objects_objects gauge
+go_gc_heap_objects_objects 59935
+# HELP go_gc_heap_tiny_allocs_objects_total Count of small allocations that are packed together into blocks. These allocations are counted separately from other allocations because each individual allocation is not tracked by the runtime, only their block. Each block is already accounted for in allocs-by-size and frees-by-size. Sourced from /gc/heap/tiny/allocs:objects.
+# TYPE go_gc_heap_tiny_allocs_objects_total counter
+go_gc_heap_tiny_allocs_objects_total 1.097631e+06
+# HELP go_gc_limiter_last_enabled_gc_cycle GC cycle the last time the GC CPU limiter was enabled. This metric is useful for diagnosing the root cause of an out-of-memory error, because the limiter trades memory for CPU time when the GC's CPU time gets too high. This is most likely to occur with use of SetMemoryLimit. The first GC cycle is cycle 1, so a value of 0 indicates that it was never enabled. Sourced from /gc/limiter/last-enabled:gc-cycle.
+# TYPE go_gc_limiter_last_enabled_gc_cycle gauge
+go_gc_limiter_last_enabled_gc_cycle 0
+# HELP go_gc_pauses_seconds Deprecated. Prefer the identical /sched/pauses/total/gc:seconds. Sourced from /gc/pauses:seconds.
+# TYPE go_gc_pauses_seconds histogram
+go_gc_pauses_seconds_bucket{le="6.399999999999999e-08"} 0
+go_gc_pauses_seconds_bucket{le="6.399999999999999e-07"} 0
+go_gc_pauses_seconds_bucket{le="7.167999999999999e-06"} 70
+go_gc_pauses_seconds_bucket{le="8.191999999999999e-05"} 128
+go_gc_pauses_seconds_bucket{le="0.0009175039999999999"} 192
+go_gc_pauses_seconds_bucket{le="0.010485759999999998"} 200
+go_gc_pauses_seconds_bucket{le="0.11744051199999998"} 200
+go_gc_pauses_seconds_bucket{le="+Inf"} 200
+go_gc_pauses_seconds_sum 0.013043456
+go_gc_pauses_seconds_count 200
+# HELP go_gc_scan_globals_bytes The total amount of global variable space that is scannable. Sourced from /gc/scan/globals:bytes.
+# TYPE go_gc_scan_globals_bytes gauge
+go_gc_scan_globals_bytes 360170
+# HELP go_gc_scan_heap_bytes The total amount of heap space that is scannable. Sourced from /gc/scan/heap:bytes.
+# TYPE go_gc_scan_heap_bytes gauge
+go_gc_scan_heap_bytes 7.51908e+06
+# HELP go_gc_scan_stack_bytes The number of bytes of stack that were scanned last GC cycle. Sourced from /gc/scan/stack:bytes.
+# TYPE go_gc_scan_stack_bytes gauge
+go_gc_scan_stack_bytes 152768
+# HELP go_gc_scan_total_bytes The total amount space that is scannable. Sum of all metrics in /gc/scan. Sourced from /gc/scan/total:bytes.
+# TYPE go_gc_scan_total_bytes gauge
+go_gc_scan_total_bytes 8.032018e+06
+# HELP go_gc_stack_starting_size_bytes The stack size of new goroutines. Sourced from /gc/stack/starting-size:bytes.
+# TYPE go_gc_stack_starting_size_bytes gauge
+go_gc_stack_starting_size_bytes 4096
+# HELP go_goroutines Number of goroutines that currently exist.
+# TYPE go_goroutines gauge
+go_goroutines 28
+# HELP go_info Information about the Go environment.
+# TYPE go_info gauge
+go_info{version="go1.27.4"} 1
+# HELP go_memory_classes_heap_free_bytes Memory that is completely free and eligible to be returned to the underlying system, but has not been. This metric is the runtime's estimate of free address space that is backed by physical memory. Sourced from /memory/classes/heap/free:bytes.
+# TYPE go_memory_classes_heap_free_bytes gauge
+go_memory_classes_heap_free_bytes 4.34176e+06
+# HELP go_memory_classes_heap_objects_bytes Memory occupied by live objects and dead objects that have not yet been marked free by the garbage collector. Sourced from /memory/classes/heap/objects:bytes.
+# TYPE go_memory_classes_heap_objects_bytes gauge
+go_memory_classes_heap_objects_bytes 1.3066288e+07
+# HELP go_memory_classes_heap_released_bytes Memory that is completely free and has been returned to the underlying system. This metric is the runtime's estimate of free address space that is still mapped into the process, but is not backed by physical memory. Sourced from /memory/classes/heap/released:bytes.
+# TYPE go_memory_classes_heap_released_bytes gauge
+go_memory_classes_heap_released_bytes 6.987776e+06
+# HELP go_memory_classes_heap_stacks_bytes Memory allocated from the heap that is reserved for stack space, whether or not it is currently in-use. Currently, this represents all stack memory for goroutines. It also includes all OS thread stacks in non-cgo programs. Note that stacks may be allocated differently in the future, and this may change. Sourced from /memory/classes/heap/stacks:bytes.
+# TYPE go_memory_classes_heap_stacks_bytes gauge
+go_memory_classes_heap_stacks_bytes 1.179648e+06
+# HELP go_memory_classes_heap_unused_bytes Memory that is reserved for heap objects but is not currently used to hold heap objects. Sourced from /memory/classes/heap/unused:bytes.
+# TYPE go_memory_classes_heap_unused_bytes gauge
+go_memory_classes_heap_unused_bytes 3.784656e+06
+# HELP go_memory_classes_metadata_mcache_free_bytes Memory that is reserved for runtime mcache structures, but not in-use. Sourced from /memory/classes/metadata/mcache/free:bytes.
+# TYPE go_memory_classes_metadata_mcache_free_bytes gauge
+go_memory_classes_metadata_mcache_free_bytes 11480
+# HELP go_memory_classes_metadata_mcache_inuse_bytes Memory that is occupied by runtime mcache structures that are currently being used. Sourced from /memory/classes/metadata/mcache/inuse:bytes.
+# TYPE go_memory_classes_metadata_mcache_inuse_bytes gauge
+go_memory_classes_metadata_mcache_inuse_bytes 4592
+# HELP go_memory_classes_metadata_mspan_free_bytes Memory that is reserved for runtime mspan structures, but not in-use. Sourced from /memory/classes/metadata/mspan/free:bytes.
+# TYPE go_memory_classes_metadata_mspan_free_bytes gauge
+go_memory_classes_metadata_mspan_free_bytes 91680
+# HELP go_memory_classes_metadata_mspan_inuse_bytes Memory that is occupied by runtime mspan structures that are currently being used. Sourced from /memory/classes/metadata/mspan/inuse:bytes.
+# TYPE go_memory_classes_metadata_mspan_inuse_bytes gauge
+go_memory_classes_metadata_mspan_inuse_bytes 185760
+# HELP go_memory_classes_metadata_other_bytes Memory that is reserved for or used to hold runtime metadata. Sourced from /memory/classes/metadata/other:bytes.
+# TYPE go_memory_classes_metadata_other_bytes gauge
+go_memory_classes_metadata_other_bytes 3.699968e+06
+# HELP go_memory_classes_os_stacks_bytes Stack memory allocated by the underlying operating system. In non-cgo programs this metric is currently zero. This may change in the future.In cgo programs this metric includes OS thread stacks allocated directly from the OS. Currently, this only accounts for one stack in c-shared and c-archive build modes, and other sources of stacks from the OS are not measured. This too may change in the future. Sourced from /memory/classes/os-stacks:bytes.
+# TYPE go_memory_classes_os_stacks_bytes gauge
+go_memory_classes_os_stacks_bytes 0
+# HELP go_memory_classes_other_bytes Memory used by execution trace buffers, structures for debugging the runtime, finalizer and profiler specials, and more. Sourced from /memory/classes/other:bytes.
+# TYPE go_memory_classes_other_bytes gauge
+go_memory_classes_other_bytes 840018
+# HELP go_memory_classes_profiling_buckets_bytes Memory that is used by the stack trace hash map used for profiling. Sourced from /memory/classes/profiling/buckets:bytes.
+# TYPE go_memory_classes_profiling_buckets_bytes gauge
+go_memory_classes_profiling_buckets_bytes 1.632318e+06
+# HELP go_memory_classes_total_bytes All memory mapped by the Go runtime into the current process as read-write. Note that this does not include memory mapped by code called via cgo or via the syscall package. Sum of all metrics in /memory/classes. Sourced from /memory/classes/total:bytes.
+# TYPE go_memory_classes_total_bytes gauge
+go_memory_classes_total_bytes 3.5825944e+07
+# HELP go_memstats_alloc_bytes Number of bytes allocated in heap and currently in use. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_alloc_bytes gauge
+go_memstats_alloc_bytes 1.3066288e+07
+# HELP go_memstats_alloc_bytes_total Total number of bytes allocated in heap until now, even if released already. Equals to /gc/heap/allocs:bytes.
+# TYPE go_memstats_alloc_bytes_total counter
+go_memstats_alloc_bytes_total 8.3751444e+08
+# HELP go_memstats_buck_hash_sys_bytes Number of bytes used by the profiling bucket hash table. Equals to /memory/classes/profiling/buckets:bytes.
+# TYPE go_memstats_buck_hash_sys_bytes gauge
+go_memstats_buck_hash_sys_bytes 1.632318e+06
+# HELP go_memstats_frees_total Total number of heap objects frees. Equals to /gc/heap/frees:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_frees_total counter
+go_memstats_frees_total 8.389479e+06
+# HELP go_memstats_gc_sys_bytes Number of bytes used for garbage collection system metadata. Equals to /memory/classes/metadata/other:bytes.
+# TYPE go_memstats_gc_sys_bytes gauge
+go_memstats_gc_sys_bytes 3.699968e+06
+# HELP go_memstats_heap_alloc_bytes Number of heap bytes allocated and currently in use, same as go_memstats_alloc_bytes. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_heap_alloc_bytes gauge
+go_memstats_heap_alloc_bytes 1.3066288e+07
+# HELP go_memstats_heap_idle_bytes Number of heap bytes waiting to be used. Equals to /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_idle_bytes gauge
+go_memstats_heap_idle_bytes 1.1329536e+07
+# HELP go_memstats_heap_inuse_bytes Number of heap bytes that are in use. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes
+# TYPE go_memstats_heap_inuse_bytes gauge
+go_memstats_heap_inuse_bytes 1.6850944e+07
+# HELP go_memstats_heap_objects Number of currently allocated objects. Equals to /gc/heap/objects:objects.
+# TYPE go_memstats_heap_objects gauge
+go_memstats_heap_objects 59935
+# HELP go_memstats_heap_released_bytes Number of heap bytes released to OS. Equals to /memory/classes/heap/released:bytes.
+# TYPE go_memstats_heap_released_bytes gauge
+go_memstats_heap_released_bytes 6.987776e+06
+# HELP go_memstats_heap_sys_bytes Number of heap bytes obtained from system. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes + /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_sys_bytes gauge
+go_memstats_heap_sys_bytes 2.818048e+07
+# HELP go_memstats_last_gc_time_seconds Number of seconds since 1970 of last garbage collection.
+# TYPE go_memstats_last_gc_time_seconds gauge
+go_memstats_last_gc_time_seconds 1.795800846094381e+09
+# HELP go_memstats_mallocs_total Total number of heap objects allocated, both live and gc-ed. Semantically a counter version for go_memstats_heap_objects gauge. Equals to /gc/heap/allocs:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_mallocs_total counter
+go_memstats_mallocs_total 8.449414e+06
+# HELP go_memstats_mcache_inuse_bytes Number of bytes in use by mcache structures. Equals to /memory/classes/metadata/mcache/inuse:bytes.
+# TYPE go_memstats_mcache_inuse_bytes gauge
+go_memstats_mcache_inuse_bytes 4592
+# HELP go_memstats_mcache_sys_bytes Number of bytes used for mcache structures obtained from system. Equals to /memory/classes/metadata/mcache/inuse:bytes + /memory/classes/metadata/mcache/free:bytes.
+# TYPE go_memstats_mcache_sys_bytes gauge
+go_memstats_mcache_sys_bytes 16072
+# HELP go_memstats_mspan_inuse_bytes Number of bytes in use by mspan structures. Equals to /memory/classes/metadata/mspan/inuse:bytes.
+# TYPE go_memstats_mspan_inuse_bytes gauge
+go_memstats_mspan_inuse_bytes 185760
+# HELP go_memstats_mspan_sys_bytes Number of bytes used for mspan structures obtained from system. Equals to /memory/classes/metadata/mspan/inuse:bytes + /memory/classes/metadata/mspan/free:bytes.
+# TYPE go_memstats_mspan_sys_bytes gauge
+go_memstats_mspan_sys_bytes 277440
+# HELP go_memstats_next_gc_bytes Number of heap bytes when next garbage collection will take place. Equals to /gc/heap/goal:bytes.
+# TYPE go_memstats_next_gc_bytes gauge
+go_memstats_next_gc_bytes 2.0919082e+07
+# HELP go_memstats_other_sys_bytes Number of bytes used for other system allocations. Equals to /memory/classes/other:bytes.
+# TYPE go_memstats_other_sys_bytes gauge
+go_memstats_other_sys_bytes 840018
+# HELP go_memstats_stack_inuse_bytes Number of bytes obtained from system for stack allocator in non-CGO environments. Equals to /memory/classes/heap/stacks:bytes.
+# TYPE go_memstats_stack_inuse_bytes gauge
+go_memstats_stack_inuse_bytes 1.179648e+06
+# HELP go_memstats_stack_sys_bytes Number of bytes obtained from system for stack allocator. Equals to /memory/classes/heap/stacks:bytes + /memory/classes/os-stacks:bytes.
+# TYPE go_memstats_stack_sys_bytes gauge
+go_memstats_stack_sys_bytes 1.179648e+06
+# HELP go_memstats_sys_bytes Number of bytes obtained from system. Equals to /memory/classes/total:byte.
+# TYPE go_memstats_sys_bytes gauge
+go_memstats_sys_bytes 3.5825944e+07
+# HELP go_sched_gomaxprocs_threads The current runtime.GOMAXPROCS setting, or the number of operating system threads that can execute user-level Go code simultaneously. Sourced from /sched/gomaxprocs:threads.
+# TYPE go_sched_gomaxprocs_threads gauge
+go_sched_gomaxprocs_threads 2
+# HELP go_sched_goroutines_created_goroutines_total Count of goroutines created since program start. Sourced from /sched/goroutines-created:goroutines.
+# TYPE go_sched_goroutines_created_goroutines_total counter
+go_sched_goroutines_created_goroutines_total 7218
+# HELP go_sched_goroutines_goroutines Count of live goroutines. Sourced from /sched/goroutines:goroutines.
+# TYPE go_sched_goroutines_goroutines gauge
+go_sched_goroutines_goroutines 37
+# HELP go_sched_goroutines_not_in_go_goroutines Approximate count of goroutines running or blocked in a system call or cgo call. Not guaranteed to add up to /sched/goroutines:goroutines with other goroutine metrics. Sourced from /sched/goroutines/not-in-go:goroutines.
+# TYPE go_sched_goroutines_not_in_go_goroutines gauge
+go_sched_goroutines_not_in_go_goroutines 1
+# HELP go_sched_goroutines_runnable_goroutines Approximate count of goroutines ready to execute, but not executing. Not guaranteed to add up to /sched/goroutines:goroutines with other goroutine metrics. Sourced from /sched/goroutines/runnable:goroutines.
+# TYPE go_sched_goroutines_runnable_goroutines gauge
+go_sched_goroutines_runnable_goroutines 4
+# HELP go_sched_goroutines_running_goroutines Approximate count of goroutines executing. Always less than or equal to /sched/gomaxprocs:threads. Not guaranteed to add up to /sched/goroutines:goroutines with other goroutine metrics. Sourced from /sched/goroutines/running:goroutines.
+# TYPE go_sched_goroutines_running_goroutines gauge
+go_sched_goroutines_running_goroutines 2
+# HELP go_sched_goroutines_waiting_goroutines Approximate count of goroutines waiting on a resource (I/O or sync primitives). Not guaranteed to add up to /sched/goroutines:goroutines with other goroutine metrics. Sourced from /sched/goroutines/waiting:goroutines.
+# TYPE go_sched_goroutines_waiting_goroutines gauge
+go_sched_goroutines_waiting_goroutines 30
+# HELP go_sched_latencies_seconds Distribution of the time goroutines have spent in the scheduler in a runnable state before actually running. Bucket counts increase monotonically. Sourced from /sched/latencies:seconds.
+# TYPE go_sched_latencies_seconds histogram
+go_sched_latencies_seconds_bucket{le="6.399999999999999e-08"} 1209
+go_sched_latencies_seconds_bucket{le="6.399999999999999e-07"} 13261
+go_sched_latencies_seconds_bucket{le="7.167999999999999e-06"} 14555
+go_sched_latencies_seconds_bucket{le="8.191999999999999e-05"} 24816
+go_sched_latencies_seconds_bucket{le="0.0009175039999999999"} 25635
+go_sched_latencies_seconds_bucket{le="0.010485759999999998"} 25651
+go_sched_latencies_seconds_bucket{le="0.11744051199999998"} 25651
+go_sched_latencies_seconds_bucket{le="+Inf"} 25651
+go_sched_latencies_seconds_sum 0.15692288
+go_sched_latencies_seconds_count 25651
+# HELP go_sched_pauses_stopping_gc_seconds Distribution of individual GC-related stop-the-world stopping latencies. This is the time it takes from deciding to stop the world until all Ps are stopped. This is a subset of the total GC-related stop-the-world time (/sched/pauses/total/gc:seconds). During this time, some threads may be executing. Bucket counts increase monotonically. Sourced from /sched/pauses/stopping/gc:seconds.
+# TYPE go_sched_pauses_stopping_gc_seconds histogram
+go_sched_pauses_stopping_gc_seconds_bucket{le="6.399999999999999e-08"} 0
+go_sched_pauses_stopping_gc_seconds_bucket{le="6.399999999999999e-07"} 69
+go_sched_pauses_stopping_gc_seconds_bucket{le="7.167999999999999e-06"} 90
+go_sched_pauses_stopping_gc_seconds_bucket{le="8.191999999999999e-05"} 132
+go_sched_pauses_stopping_gc_seconds_bucket{le="0.0009175039999999999"} 193
+go_sched_pauses_stopping_gc_seconds_bucket{le="0.010485759999999998"} 200
+go_sched_pauses_stopping_gc_seconds_bucket{le="0.11744051199999998"} 200
+go_sched_pauses_stopping_gc_seconds_bucket{le="+Inf"} 200
+go_sched_pauses_stopping_gc_seconds_sum 0.01173856
+go_sched_pauses_stopping_gc_seconds_count 200
+# HELP go_sched_pauses_stopping_other_seconds Distribution of individual non-GC-related stop-the-world stopping latencies. This is the time it takes from deciding to stop the world until all Ps are stopped. This is a subset of the total non-GC-related stop-the-world time (/sched/pauses/total/other:seconds). During this time, some threads may be executing. Bucket counts increase monotonically. Sourced from /sched/pauses/stopping/other:seconds.
+# TYPE go_sched_pauses_stopping_other_seconds histogram
+go_sched_pauses_stopping_other_seconds_bucket{le="6.399999999999999e-08"} 0
+go_sched_pauses_stopping_other_seconds_bucket{le="6.399999999999999e-07"} 0
+go_sched_pauses_stopping_other_seconds_bucket{le="7.167999999999999e-06"} 0
+go_sched_pauses_stopping_other_seconds_bucket{le="8.191999999999999e-05"} 0
+go_sched_pauses_stopping_other_seconds_bucket{le="0.0009175039999999999"} 0
+go_sched_pauses_stopping_other_seconds_bucket{le="0.010485759999999998"} 0
+go_sched_pauses_stopping_other_seconds_bucket{le="0.11744051199999998"} 0
+go_sched_pauses_stopping_other_seconds_bucket{le="+Inf"} 0
+go_sched_pauses_stopping_other_seconds_sum 0
+go_sched_pauses_stopping_other_seconds_count 0
+# HELP go_sched_pauses_total_gc_seconds Distribution of individual GC-related stop-the-world pause latencies. This is the time from deciding to stop the world until the world is started again. Some of this time is spent getting all threads to stop (this is measured directly in /sched/pauses/stopping/gc:seconds), during which some threads may still be running. Bucket counts increase monotonically. Sourced from /sched/pauses/total/gc:seconds.
+# TYPE go_sched_pauses_total_gc_seconds histogram
+go_sched_pauses_total_gc_seconds_bucket{le="6.399999999999999e-08"} 0
+go_sched_pauses_total_gc_seconds_bucket{le="6.399999999999999e-07"} 0
+go_sched_pauses_total_gc_seconds_bucket{le="7.167999999999999e-06"} 70
+go_sched_pauses_total_gc_seconds_bucket{le="8.191999999999999e-05"} 128
+go_sched_pauses_total_gc_seconds_bucket{le="0.0009175039999999999"} 192
+go_sched_pauses_total_gc_seconds_bucket{le="0.010485759999999998"} 200
+go_sched_pauses_total_gc_seconds_bucket{le="0.11744051199999998"} 200
+go_sched_pauses_total_gc_seconds_bucket{le="+Inf"} 200
+go_sched_pauses_total_gc_seconds_sum 0.013043456
+go_sched_pauses_total_gc_seconds_count 200
+# HELP go_sched_pauses_total_other_seconds Distribution of individual non-GC-related stop-the-world pause latencies. This is the time from deciding to stop the world until the world is started again. Some of this time is spent getting all threads to stop (measured directly in /sched/pauses/stopping/other:seconds). Bucket counts increase monotonically. Sourced from /sched/pauses/total/other:seconds.
+# TYPE go_sched_pauses_total_other_seconds histogram
+go_sched_pauses_total_other_seconds_bucket{le="6.399999999999999e-08"} 0
+go_sched_pauses_total_other_seconds_bucket{le="6.399999999999999e-07"} 0
+go_sched_pauses_total_other_seconds_bucket{le="7.167999999999999e-06"} 0
+go_sched_pauses_total_other_seconds_bucket{le="8.191999999999999e-05"} 0
+go_sched_pauses_total_other_seconds_bucket{le="0.0009175039999999999"} 0
+go_sched_pauses_total_other_seconds_bucket{le="0.010485759999999998"} 0
+go_sched_pauses_total_other_seconds_bucket{le="0.11744051199999998"} 0
+go_sched_pauses_total_other_seconds_bucket{le="+Inf"} 0
+go_sched_pauses_total_other_seconds_sum 0
+go_sched_pauses_total_other_seconds_count 0
+# HELP go_sched_threads_total_threads The current count of live threads that are owned by the Go runtime. Sourced from /sched/threads/total:threads.
+# TYPE go_sched_threads_total_threads gauge
+go_sched_threads_total_threads 8
+# HELP go_threads Number of OS threads created.
+# TYPE go_threads gauge
+go_threads 8
+# HELP holds_active Число активных hold (обновляется expirer'ом).
+# TYPE holds_active gauge
+holds_active 0
+# HELP http_request_duration_seconds Длительность HTTP-запросов.
+# TYPE http_request_duration_seconds histogram
+http_request_duration_seconds_bucket{method="DELETE",route="/v1/holds/{id}",status="204",le="0.005"} 2450
+http_request_duration_seconds_bucket{method="DELETE",route="/v1/holds/{id}",status="204",le="0.01"} 2452
+http_request_duration_seconds_bucket{method="DELETE",route="/v1/holds/{id}",status="204",le="0.025"} 2452
+http_request_duration_seconds_bucket{method="DELETE",route="/v1/holds/{id}",status="204",le="0.05"} 2452
+http_request_duration_seconds_bucket{method="DELETE",route="/v1/holds/{id}",status="204",le="0.1"} 2452
+http_request_duration_seconds_bucket{method="DELETE",route="/v1/holds/{id}",status="204",le="0.25"} 2452
+http_request_duration_seconds_bucket{method="DELETE",route="/v1/holds/{id}",status="204",le="0.5"} 2452
+http_request_duration_seconds_bucket{method="DELETE",route="/v1/holds/{id}",status="204",le="1"} 2452
+http_request_duration_seconds_bucket{method="DELETE",route="/v1/holds/{id}",status="204",le="2.5"} 2452
+http_request_duration_seconds_bucket{method="DELETE",route="/v1/holds/{id}",status="204",le="5"} 2452
+http_request_duration_seconds_bucket{method="DELETE",route="/v1/holds/{id}",status="204",le="+Inf"} 2452
+http_request_duration_seconds_sum{method="DELETE",route="/v1/holds/{id}",status="204"} 2.354336989999998
+http_request_duration_seconds_count{method="DELETE",route="/v1/holds/{id}",status="204"} 2452
+http_request_duration_seconds_bucket{method="GET",route="/v1/users/{id}/tickets",status="200",le="0.005"} 416
+http_request_duration_seconds_bucket{method="GET",route="/v1/users/{id}/tickets",status="200",le="0.01"} 417
+http_request_duration_seconds_bucket{method="GET",route="/v1/users/{id}/tickets",status="200",le="0.025"} 418
+http_request_duration_seconds_bucket{method="GET",route="/v1/users/{id}/tickets",status="200",le="0.05"} 418
+http_request_duration_seconds_bucket{method="GET",route="/v1/users/{id}/tickets",status="200",le="0.1"} 418
+http_request_duration_seconds_bucket{method="GET",route="/v1/users/{id}/tickets",status="200",le="0.25"} 418
+http_request_duration_seconds_bucket{method="GET",route="/v1/users/{id}/tickets",status="200",le="0.5"} 418
+http_request_duration_seconds_bucket{method="GET",route="/v1/users/{id}/tickets",status="200",le="1"} 418
+http_request_duration_seconds_bucket{method="GET",route="/v1/users/{id}/tickets",status="200",le="2.5"} 418
+http_request_duration_seconds_bucket{method="GET",route="/v1/users/{id}/tickets",status="200",le="5"} 418
+http_request_duration_seconds_bucket{method="GET",route="/v1/users/{id}/tickets",status="200",le="+Inf"} 418
+http_request_duration_seconds_sum{method="GET",route="/v1/users/{id}/tickets",status="200"} 0.2930733379999999
+http_request_duration_seconds_count{method="GET",route="/v1/users/{id}/tickets",status="200"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/events/{id}/queue/join",status="200",le="0.005"} 1397
+http_request_duration_seconds_bucket{method="POST",route="/v1/events/{id}/queue/join",status="200",le="0.01"} 1397
+http_request_duration_seconds_bucket{method="POST",route="/v1/events/{id}/queue/join",status="200",le="0.025"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/events/{id}/queue/join",status="200",le="0.05"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/events/{id}/queue/join",status="200",le="0.1"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/events/{id}/queue/join",status="200",le="0.25"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/events/{id}/queue/join",status="200",le="0.5"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/events/{id}/queue/join",status="200",le="1"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/events/{id}/queue/join",status="200",le="2.5"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/events/{id}/queue/join",status="200",le="5"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/events/{id}/queue/join",status="200",le="+Inf"} 1401
+http_request_duration_seconds_sum{method="POST",route="/v1/events/{id}/queue/join",status="200"} 1.2983603669999977
+http_request_duration_seconds_count{method="POST",route="/v1/events/{id}/queue/join",status="200"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="200",le="0.005"} 140
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="200",le="0.01"} 140
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="200",le="0.025"} 140
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="200",le="0.05"} 140
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="200",le="0.1"} 140
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="200",le="0.25"} 140
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="200",le="0.5"} 140
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="200",le="1"} 140
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="200",le="2.5"} 140
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="200",le="5"} 140
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="200",le="+Inf"} 140
+http_request_duration_seconds_sum{method="POST",route="/v1/holds/group",status="200"} 0.07824620900000001
+http_request_duration_seconds_count{method="POST",route="/v1/holds/group",status="200"} 140
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="201",le="0.005"} 1283
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="201",le="0.01"} 1394
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="201",le="0.025"} 1399
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="201",le="0.05"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="201",le="0.1"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="201",le="0.25"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="201",le="0.5"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="201",le="1"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="201",le="2.5"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="201",le="5"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/holds/group",status="201",le="+Inf"} 1401
+http_request_duration_seconds_sum{method="POST",route="/v1/holds/group",status="201"} 5.598944869999999
+http_request_duration_seconds_count{method="POST",route="/v1/holds/group",status="201"} 1401
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders",status="201",le="0.005"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders",status="201",le="0.01"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders",status="201",le="0.025"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders",status="201",le="0.05"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders",status="201",le="0.1"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders",status="201",le="0.25"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders",status="201",le="0.5"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders",status="201",le="1"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders",status="201",le="2.5"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders",status="201",le="5"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders",status="201",le="+Inf"} 418
+http_request_duration_seconds_sum{method="POST",route="/v1/orders",status="201"} 0.9138414669999995
+http_request_duration_seconds_count{method="POST",route="/v1/orders",status="201"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders/{id}/pay",status="200",le="0.005"} 0
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders/{id}/pay",status="200",le="0.01"} 0
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders/{id}/pay",status="200",le="0.025"} 0
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders/{id}/pay",status="200",le="0.05"} 0
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders/{id}/pay",status="200",le="0.1"} 0
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders/{id}/pay",status="200",le="0.25"} 0
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders/{id}/pay",status="200",le="0.5"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders/{id}/pay",status="200",le="1"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders/{id}/pay",status="200",le="2.5"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders/{id}/pay",status="200",le="5"} 418
+http_request_duration_seconds_bucket{method="POST",route="/v1/orders/{id}/pay",status="200",le="+Inf"} 418
+http_request_duration_seconds_sum{method="POST",route="/v1/orders/{id}/pay",status="200"} 128.01442289799994
+http_request_duration_seconds_count{method="POST",route="/v1/orders/{id}/pay",status="200"} 418
+# HELP http_requests_total Количество HTTP-запросов по методу, маршруту и статусу.
+# TYPE http_requests_total counter
+http_requests_total{method="DELETE",route="/v1/holds/{id}",status="204"} 2452
+http_requests_total{method="GET",route="/v1/users/{id}/tickets",status="200"} 418
+http_requests_total{method="POST",route="/v1/events/{id}/queue/join",status="200"} 1401
+http_requests_total{method="POST",route="/v1/holds/group",status="200"} 140
+http_requests_total{method="POST",route="/v1/holds/group",status="201"} 1401
+http_requests_total{method="POST",route="/v1/orders",status="201"} 418
+http_requests_total{method="POST",route="/v1/orders/{id}/pay",status="200"} 418
+# HELP pgxpool_acquired_conns Занятых соединений.
+# TYPE pgxpool_acquired_conns gauge
+pgxpool_acquired_conns 0
+# HELP pgxpool_empty_acquire_total Сколько раз ждали свободного соединения.
+# TYPE pgxpool_empty_acquire_total counter
+pgxpool_empty_acquire_total 5
+# HELP pgxpool_idle_conns Простаивающих соединений.
+# TYPE pgxpool_idle_conns gauge
+pgxpool_idle_conns 10
+# HELP pgxpool_max_conns Лимит соединений пула.
+# TYPE pgxpool_max_conns gauge
+pgxpool_max_conns 40
+# HELP pgxpool_total_conns Всего соединений в пуле.
+# TYPE pgxpool_total_conns gauge
+pgxpool_total_conns 10
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 6.64
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1.048576e+06
+# HELP process_network_receive_bytes_total Number of bytes received by the process over the network.
+# TYPE process_network_receive_bytes_total counter
+process_network_receive_bytes_total 2.1269406e+07
+# HELP process_network_transmit_bytes_total Number of bytes sent by the process over the network.
+# TYPE process_network_transmit_bytes_total counter
+process_network_transmit_bytes_total 5.5971712e+07
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 21
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 4.753408e+07
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79580121899e+09
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.389412352e+09
+# HELP process_virtual_memory_max_bytes Maximum amount of virtual memory available in bytes.
+# TYPE process_virtual_memory_max_bytes gauge
+process_virtual_memory_max_bytes 1.8446744073709552e+19

@@ -1,0 +1,55 @@
+calls,total_exec_time,mean_exec_time,rows,query
+837,134.08700300000015,0.16019952568697732,837,"/* booking.insert_hold */
+		INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7)"
+953,105.85863399999987,0.11107936411332633,953,"/* queue.insert_admission */
+		INSERT INTO admissions (token, event_id, user_id, issued_at, expires_at) VALUES ($1, $2, $3, $4, $5)"
+953,81.86738500000013,0.08590491605456457,953,"/* catalog.get_seat */
+		SELECT s.id, s.sector_id, sec.venue_id, s.row_no, s.seat_no
+		FROM seats s JOIN sectors sec ON sec.id = s.sector_id
+		WHERE s.id = $1"
+2103,55.52691100000002,0.0264036666666667,2103,"/* catalog.get_event */ SELECT id, name, venue_id, starts_at, sales_open_at, sales_state FROM events WHERE id = $1"
+837,46.41372899999997,0.05545248387096773,837,"/* catalog.projection_upsert */
+			INSERT INTO catalog_seat_state (event_id, seat_id, sector_id, state, version, updated_at) VALUES ($1, $2, $3, $4, $5, now())
+			ON CONFLICT (event_id, seat_id) DO UPDATE SET state = EXCLUDED.state, version = EXCLUDED.version, updated_at = now()"
+837,39.472731999999986,0.04715977538829152,837,"/* catalog.bump_sector_version */
+			INSERT INTO catalog_sector_version (event_id, sector_id, version, updated_at) VALUES ($1, $2, $3, now())
+			ON CONFLICT (event_id, sector_id) DO UPDATE SET version = catalog_sector_version.version + $4, updated_at = now()
+			RETURNING version"
+953,35.97025100000002,0.03774422980062959,953,"/* booking.count_user_holds */
+		SELECT count(*) FROM holds WHERE event_id = $1 AND user_id = $2 AND status IN ($3, $4)"
+1790,26.799325999999997,0.01497169050279332,1790,"SELECT $2 FROM ONLY ""public"".""events"" x WHERE ""id"" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+305,23.17857900000002,0.07599534098360657,0,"/* outbox.poll */
+		SELECT id, aggregatetype, aggregateid, type, payload, coalesce(traceparent, ''), created_at
+		FROM outbox ORDER BY created_at LIMIT $1"
+837,22.90535099999998,0.02736601075268814,837,/* catalog.seat_sector */ SELECT sector_id FROM seats WHERE id = $1
+953,19.70470699999996,0.020676502623294846,953,"/* booking.seat_sold */
+		SELECT EXISTS (SELECT $3 FROM holds WHERE event_id = $1 AND seat_id = $2 AND status = $4)"
+837,18.813277000000017,0.022477033452807674,837,"SELECT $2 FROM ONLY ""public"".""seats"" x WHERE ""id"" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+197,15.509402000000003,0.07872792893401012,22134,"/* catalog.sector_states */ SELECT seat_id, state FROM catalog_seat_state WHERE event_id = $1 AND sector_id = $2"
+953,7.77937600000001,0.00816303882476392,953,"/* booking.lock_user */ SELECT pg_advisory_xact_lock(hashtextextended($3 || $1::text || $4 || $2::text, $5))"
+197,4.908952000000001,0.024918538071065997,197,"/* catalog.sector_version */ SELECT coalesce((SELECT version FROM catalog_sector_version WHERE event_id = $1 AND sector_id = $2), $3)"
+953,4.082815999999999,0.004284172088142708,953,"/* booking.lock_seat */ SELECT pg_advisory_xact_lock(hashtext($1::text), $2::int)"
+197,3.3182089999999986,0.016843700507614207,197,"/* catalog.get_sector */ SELECT id, venue_id, name, kind, capacity FROM sectors WHERE id = $1"
+4,2.7009999999999996,0.6752499999999999,4000,"/* catalog.seats_by_sector */
+		SELECT s.id, s.sector_id, sec.venue_id, s.row_no, s.seat_no
+		FROM seats s JOIN sectors sec ON sec.id = s.sector_id
+		WHERE s.sector_id = $1
+		ORDER BY s.row_no, s.seat_no, s.id"
+197,2.0862210000000014,0.010589954314720812,0,/* catalog.snapshot */ SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+1987,1.9653789999999935,0.0009891187720181157,0,begin
+1871,1.3353839999999912,0.0007137274184927843,0,commit
+12,0.686252,0.057187666666666664,0,"/* booking.expire_orders */
+		UPDATE orders SET status = $2, updated_at = $1
+		WHERE status = $3 AND EXISTS (
+			SELECT $4 FROM order_items oi JOIN holds h ON h.id = oi.hold_id
+			WHERE oi.order_id = orders.id AND h.status = $5)"
+12,0.6848750000000001,0.057072916666666675,12,/* booking.count_active_holds */ SELECT count(*) FROM holds WHERE status = $1
+12,0.23928700000000003,0.019940583333333334,0,"/* booking.expire_holds_batch */
+		WITH batch AS (
+			SELECT id FROM holds WHERE status = $3 AND expires_at <= $1
+			ORDER BY expires_at LIMIT $2 FOR UPDATE SKIP LOCKED)
+		UPDATE holds h SET status = $4 FROM batch WHERE h.id = batch.id
+		RETURNING h.id, h.event_id, h.seat_id"
+12,0.221998,0.018499833333333333,12,/* notifier.outbox_backlog */ SELECT count(*) FROM outbox
+116,0.17487499999999992,0.0015075431034482758,0,rollback

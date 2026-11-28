@@ -1,0 +1,6 @@
+2026-11-27
+Host: Mac16,7 / arm64 / RAM 25769803776 bytes
+Docker client/server: 28.1.1 / 28.1.1
+Host Go: go1.27.2 darwin/arm64
+Service Go: go1.27.4
+Final running image: sha256:de522cd85b698e23d8071d2dc9275b24f5b148a3272b78305eec86764f10fe93, healthy

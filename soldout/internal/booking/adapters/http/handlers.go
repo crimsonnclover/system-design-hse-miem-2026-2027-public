@@ -23,11 +23,38 @@ func New(svc api.Service) *Handler { return &Handler{svc: svc} }
 // Mount регистрирует маршруты.
 func (h *Handler) Mount(r chi.Router) {
 	r.Post("/v1/holds", h.createHold)
+	r.Post("/v1/holds/group", h.createGroupHold)
 	r.Get("/v1/holds/{id}", h.getHold)
 	r.Delete("/v1/holds/{id}", h.releaseHold)
 	r.Post("/v1/orders", h.createOrder)
 	r.Get("/v1/orders/{id}", h.getOrder)
 	r.Post("/v1/orders/{id}/pay", h.payOrder)
+}
+
+type groupRequest struct {
+	EventID  uuid.UUID `json:"event_id"`
+	SectorID uuid.UUID `json:"sector_id"`
+	UserID   uuid.UUID `json:"user_id"`
+	Count    int       `json:"count"`
+}
+
+func (h *Handler) createGroupHold(w http.ResponseWriter, r *http.Request) {
+	var in groupRequest
+	if err := httpx.Decode(r, &in); err != nil {
+		httpx.WriteError(w, r, err)
+		return
+	}
+	otel.SetUser(r.Context(), in.UserID.String())
+	group, created, err := h.svc.CreateGroupHold(r.Context(), api.CreateGroupHoldInput{EventID: in.EventID, SectorID: in.SectorID, UserID: in.UserID, Count: in.Count, IdempotencyKey: r.Header.Get("Idempotency-Key"), AdmissionToken: r.Header.Get("X-Admission-Token")})
+	if err != nil {
+		httpx.WriteError(w, r, mapErr(err))
+		return
+	}
+	status := http.StatusOK
+	if created {
+		status = http.StatusCreated
+	}
+	httpx.JSON(w, status, group)
 }
 
 type holdRequest struct {
@@ -141,6 +168,12 @@ func parseID(w http.ResponseWriter, r *http.Request) (uuid.UUID, bool) {
 
 func mapErr(err error) error {
 	switch {
+	case errors.Is(err, api.ErrGroupUnavailable):
+		return httpx.Wrap(http.StatusConflict, "group_unavailable", err)
+	case errors.Is(err, api.ErrGroupContention):
+		return httpx.Wrap(http.StatusConflict, "group_contention", err)
+	case errors.Is(err, catalogapi.ErrSectorNotFound):
+		return httpx.Wrap(http.StatusNotFound, "not_found", err)
 	case errors.Is(err, api.ErrSeatHeld):
 		return httpx.Wrap(http.StatusConflict, "seat_held", err)
 	case errors.Is(err, api.ErrSeatSold):

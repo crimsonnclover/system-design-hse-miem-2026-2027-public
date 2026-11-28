@@ -1,0 +1,11 @@
+{
+  "stage": "opt2",
+  "mode": "uniform",
+  "rate": 20,
+  "seconds": 60,
+  "seed": 101,
+  "scenario": "v3",
+  "k6_exit": 0,
+  "invariants_exit": 0,
+  "trace_count": 1088
+}

@@ -1,0 +1,330 @@
+name: hw1-v3
+services:
+  mailgw:
+    build:
+      context: /Users/aleksey/project_nikolay_hws/system-design-hse-miem-2026-2027-public/soldout
+      dockerfile: Dockerfile
+    cpus: 0.25
+    entrypoint:
+      - /mailgw
+    environment:
+      MAILGW_DELAY_MS: "900"
+      MAILGW_FAIL_RATE: "0"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+    healthcheck:
+      test:
+        - CMD
+        - /mailgw
+        - -healthcheck
+      timeout: 3s
+      interval: 2s
+      retries: 30
+    image: soldout-mailgw:lesson-4
+    mem_limit: "67108864"
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 8090
+        published: "8090"
+        protocol: tcp
+  notifier:
+    build:
+      context: /Users/aleksey/project_nikolay_hws/system-design-hse-miem-2026-2027-public/soldout
+      dockerfile: Dockerfile
+    cpus: 0.5
+    depends_on:
+      kafka:
+        condition: service_healthy
+        required: false
+      mailgw:
+        condition: service_healthy
+        required: true
+      postgres:
+        condition: service_healthy
+        required: true
+      soldout:
+        condition: service_healthy
+        required: true
+    entrypoint:
+      - /notifier
+    environment:
+      DATABASE_URL: postgres://soldout:soldout@postgres:5432/soldout?sslmode=disable
+      KAFKA_BROKERS: kafka:9092
+      LOG_FORMAT: text
+      MAILGW_URL: http://mailgw:8090
+      NOTIFIER_BACKOFF: 500ms,1s,2s,4s
+      NOTIFIER_CONCURRENCY: "256"
+      NOTIFIER_MAX_ATTEMPTS: "5"
+      NOTIFIER_SOURCE: outbox-poll
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+    healthcheck:
+      test:
+        - CMD
+        - /notifier
+        - -healthcheck
+      timeout: 3s
+      interval: 2s
+      retries: 30
+    image: soldout-notifier:lesson-4
+    mem_limit: "134217728"
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 8091
+        published: "8091"
+        protocol: tcp
+    restart: unless-stopped
+  otel-collector:
+    cpus: 0.5
+    command:
+      - --config=/etc/otelcol/config.yaml
+    depends_on:
+      tempo:
+        condition: service_started
+        required: true
+    image: otel/opentelemetry-collector-contrib:0.161.0
+    mem_limit: "402653184"
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 4317
+        published: "4317"
+        protocol: tcp
+      - mode: ingress
+        target: 8889
+        published: "8889"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /Users/aleksey/project_nikolay_hws/system-design-hse-miem-2026-2027-public/soldout/compose/otel/collector.yaml
+        target: /etc/otelcol/config.yaml
+        read_only: true
+        bind:
+          create_host_path: true
+  pgbouncer:
+    cpus: 0.5
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: true
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -p 6432 -U soldout
+      timeout: 3s
+      interval: 2s
+      retries: 30
+    image: edoburu/pgbouncer:latest
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 6432
+        published: "6432"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /Users/aleksey/project_nikolay_hws/system-design-hse-miem-2026-2027-public/soldout/compose/pgbouncer/pgbouncer.ini
+        target: /etc/pgbouncer/pgbouncer.ini
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /Users/aleksey/project_nikolay_hws/system-design-hse-miem-2026-2027-public/soldout/compose/pgbouncer/userlist.txt
+        target: /etc/pgbouncer/userlist.txt
+        read_only: true
+        bind:
+          create_host_path: true
+  postgres:
+    build:
+      context: /Users/aleksey/project_nikolay_hws/system-design-hse-miem-2026-2027-public/soldout/compose/postgres
+      dockerfile: Dockerfile
+    cpus: 1
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.track=all
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=4
+      - -c
+      - max_wal_senders=4
+      - -c
+      - max_connections=100
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - work_mem=8MB
+      - -c
+      - statement_timeout=5s
+      - -c
+      - idle_in_transaction_session_timeout=5s
+      - -c
+      - track_io_timing=on
+      - -c
+      - log_min_duration_statement=1000
+      - -c
+      - autovacuum_naptime=5s
+    environment:
+      POSTGRES_DB: soldout
+      POSTGRES_PASSWORD: soldout
+      POSTGRES_USER: soldout
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U soldout -d soldout
+      timeout: 3s
+      interval: 2s
+      retries: 30
+    image: soldout-postgres:17-hypopg
+    mem_limit: "536870912"
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 5432
+        published: "5432"
+        protocol: tcp
+    volumes:
+      - type: volume
+        source: pgdata
+        target: /var/lib/postgresql/data
+        volume: {}
+      - type: bind
+        source: /Users/aleksey/project_nikolay_hws/system-design-hse-miem-2026-2027-public/soldout/compose/postgres/initdb
+        target: /docker-entrypoint-initdb.d
+        read_only: true
+        bind:
+          create_host_path: true
+  soldout:
+    build:
+      context: /Users/aleksey/project_nikolay_hws/system-design-hse-miem-2026-2027-public/soldout
+      dockerfile: Dockerfile
+      args:
+        VERSION: dev
+    cpus: 2
+    depends_on:
+      pgbouncer:
+        condition: service_healthy
+        required: true
+      postgres:
+        condition: service_healthy
+        required: true
+      valkey:
+        condition: service_healthy
+        required: true
+    environment:
+      ADMISSION_RATE: "50"
+      ADMISSION_TTL: 15m
+      ADMITTER_ENABLED: "false"
+      CACHE_INVALIDATE: "true"
+      DATABASE_URL: postgres://soldout:soldout@pgbouncer:6432/soldout?sslmode=disable
+      DATABASE_URL_DIRECT: postgres://soldout:soldout@postgres:5432/soldout?sslmode=disable&options=-c%20statement_timeout%3D0
+      DB_ACQUIRE_TIMEOUT: 2s
+      DB_MAX_CONN_IDLE: 5m
+      DB_MAX_CONNS: "40"
+      DB_MIN_CONNS: "5"
+      EVENTBUS_BUFFER: "40000"
+      FAULT_CRASH_AFTER_COMMIT: ""
+      GOGC: "100"
+      GOMEMLIMIT: 440MiB
+      HANDLER_TIMEOUT: 3s
+      HOLD_EXPIRER_BATCH: "500"
+      HOLD_EXPIRER_INTERVAL: 5s
+      HOLD_TTL: 10m
+      HTTP_ADDR: :8080
+      LOG_FORMAT: json
+      LOG_LEVEL: info
+      MIGRATE_ON_START: "true"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_NOISY_SAMPLER_ARG: "1"
+      OTEL_TRACES_SAMPLER_ARG: "1.0"
+      OUTBOX_DELETE_AFTER_INSERT: "false"
+      PSP_DELAY_MS: "300"
+      PSP_FAIL_RATE: "0"
+      QUEUE_ENABLED: "false"
+      SEED_ON_START: "true"
+      SEED_SEATS_PER_EVENT: "4000"
+      TICKET_PRICE_MINOR: "500000"
+      VALKEY_ADDR: valkey:6379
+    healthcheck:
+      test:
+        - CMD
+        - /soldout
+        - -healthcheck
+      timeout: 3s
+      interval: 2s
+      retries: 30
+      start_period: 5s
+    image: soldout:lesson-4
+    mem_limit: "536870912"
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 8080
+        published: "8080"
+        protocol: tcp
+    restart: unless-stopped
+  tempo:
+    cpus: 0.5
+    command:
+      - -target=all
+      - -config.file=/etc/tempo.yaml
+    environment:
+      GOMEMLIMIT: 1200MiB
+    image: grafana/tempo:3.0.3
+    mem_limit: "1610612736"
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 3200
+        published: "3200"
+        protocol: tcp
+    restart: unless-stopped
+    user: "0"
+    volumes:
+      - type: bind
+        source: /Users/aleksey/project_nikolay_hws/system-design-hse-miem-2026-2027-public/soldout/compose/tempo/tempo.yaml
+        target: /etc/tempo.yaml
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: volume
+        source: tempo-data
+        target: /var/tempo
+        volume: {}
+  valkey:
+    cpus: 0.5
+    healthcheck:
+      test:
+        - CMD
+        - valkey-cli
+        - ping
+      timeout: 3s
+      interval: 2s
+      retries: 30
+    image: valkey/valkey:9-alpine
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 6379
+        published: "6379"
+        protocol: tcp
+networks:
+  default:
+    name: hw1-v3_default
+volumes:
+  pgdata:
+    name: hw1-v3_pgdata
+  tempo-data:
+    name: hw1-v3_tempo-data

@@ -1,0 +1,287 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "queue 200": {
+                    "fails": 0,
+                    "name": "queue 200",
+                    "path": "::queue 200",
+                    "id": "ec9a137c8676bcebf7dc1bcc29bd4b20",
+                    "passes": 32
+                },
+                "group 201": {
+                    "id": "65dc5df897582947ea0abdbc052dc44b",
+                    "passes": 32,
+                    "fails": 0,
+                    "name": "group 201",
+                    "path": "::group 201"
+                },
+                "полная группа": {
+                    "fails": 0,
+                    "name": "полная группа",
+                    "path": "::полная группа",
+                    "id": "6286725062aa6cbe4fb83ee932052597",
+                    "passes": 32
+                },
+                "release 204": {
+                    "name": "release 204",
+                    "path": "::release 204",
+                    "id": "233e9bb1add4bc7ca7efe27c18130213",
+                    "passes": 50,
+                    "fails": 0
+                },
+                "order 201": {
+                    "name": "order 201",
+                    "path": "::order 201",
+                    "id": "147921ac4c62a52b378e73da3bffea16",
+                    "passes": 8,
+                    "fails": 0
+                },
+                "pay paid": {
+                    "fails": 0,
+                    "name": "pay paid",
+                    "path": "::pay paid",
+                    "id": "4ffccb2cc2bff77aea2c0954abededff",
+                    "passes": 8
+                },
+                "ровно N билетов на выбранные места": {
+                    "path": "::ровно N билетов на выбранные места",
+                    "id": "9f5a1ea722c1c0d48d84a273e0264032",
+                    "passes": 8,
+                    "fails": 0,
+                    "name": "ровно N билетов на выбранные места"
+                },
+                "повтор без новых мест": {
+                    "path": "::повтор без новых мест",
+                    "id": "43e0f2e67293a4b0f6e6742dea95a28d",
+                    "passes": 3,
+                    "fails": 0,
+                    "name": "повтор без новых мест"
+                }
+            }
+    },
+    "metrics": {
+        "http_req_blocked": {
+            "p(99)": 0.6729668,
+            "max": 0.688875,
+            "avg": 0.09230792198581568,
+            "p(50)": 0.004417,
+            "p(95)": 0.573541
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "p(50)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0
+        },
+        "vus": {
+            "max": 0,
+            "value": 0,
+            "min": 0
+        },
+        "dropped_iterations{scenario:measure}": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_connecting": {
+            "p(95)": 0.429334,
+            "p(99)": 0.4924332,
+            "max": 0.543292,
+            "avg": 0.06577690780141844,
+            "p(50)": 0
+        },
+        "v3_integrity": {
+            "passes": 57,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "v3_unexpected_4xx": {
+            "passes": 0,
+            "fails": 46,
+            "thresholds": {
+                "rate==0": false
+            },
+            "value": 0
+        },
+        "v3_group_ms": {
+            "p(95)": 9.328979,
+            "p(99)": 9.4096622,
+            "max": 9.429833,
+            "avg": 8.181125272727273,
+            "p(50)": 8.424959,
+            "thresholds": {
+                "p(99)<=300": false
+            }
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "v3_group_success": {
+            "passes": 11,
+            "fails": 0,
+            "thresholds": {
+                "rate>=0.95": false
+            },
+            "value": 1
+        },
+        "v3_paid_orders": {
+            "rate": 0.16648723689695916,
+            "count": 3
+        },
+        "iteration_duration": {
+            "p(95)": 343.35700464999996,
+            "p(99)": 347.92296650000003,
+            "max": 348.239709,
+            "avg": 99.40976303125001,
+            "p(50)": 18.127125
+        },
+        "iterations": {
+            "count": 32,
+            "rate": 1.775863860234231
+        },
+        "v3_release_ms": {
+            "avg": 1.6529702857142856,
+            "p(50)": 1.5648335,
+            "p(95)": 2.26450405,
+            "p(99)": 2.27936721,
+            "max": 2.283083,
+            "thresholds": {
+                "p(99)<=200": false
+            }
+        },
+        "v3_groups": {
+            "count": 11,
+            "rate": 0.6104532019555169
+        },
+        "v3_technical_errors": {
+            "passes": 0,
+            "fails": 46,
+            "thresholds": {
+                "rate<0.001": false
+            },
+            "value": 0
+        },
+        "v3_pay_ms": {
+            "avg": 311.9520416666667,
+            "p(50)": 313.229709,
+            "p(95)": 314.6416578,
+            "p(99)": 314.76716436,
+            "max": 314.798541,
+            "thresholds": {
+                "p(99)<=1500": false
+            }
+        },
+        "dropped_iterations": {
+            "count": 0,
+            "rate": 0
+        },
+        "v3_seats": {
+            "count": 17,
+            "rate": 0.9434276757494352
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 22.063261581560283,
+            "p(50)": 2.808416,
+            "p(95)": 307.827875,
+            "p(99)": 316.555959,
+            "max": 318.558
+        },
+        "checks": {
+            "passes": 173,
+            "fails": 0,
+            "value": 1
+        },
+        "data_sent": {
+            "rate": 1897.2885516777465,
+            "count": 34188
+        },
+        "http_req_receiving": {
+            "avg": 0.06411143262411345,
+            "p(50)": 0.053625,
+            "p(95)": 0.157667,
+            "p(99)": 0.1812582,
+            "max": 0.196875
+        },
+        "v3_order_ms": {
+            "max": 4.816208,
+            "avg": 4.0342356666666666,
+            "p(50)": 3.932708,
+            "p(95)": 4.7278579999999994,
+            "p(99)": 4.798538,
+            "thresholds": {
+                "p(99)<=300": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 141,
+            "value": 0
+        },
+        "data_received": {
+            "count": 65532,
+            "rate": 3636.747202777176
+        },
+        "v3_tickets_ms": {
+            "avg": 1.8186806666666666,
+            "p(50)": 1.885083,
+            "p(95)": 2.2327089,
+            "p(99)": 2.26360898,
+            "max": 2.271334,
+            "thresholds": {
+                "p(99)<=200": false
+            }
+        },
+        "http_req_duration": {
+            "avg": 22.063261581560283,
+            "p(50)": 2.808416,
+            "p(95)": 307.827875,
+            "p(99)": 316.555959,
+            "max": 318.558
+        },
+        "http_req_sending": {
+            "p(50)": 0.017541,
+            "p(95)": 0.121042,
+            "p(99)": 0.18177479999999993,
+            "max": 0.206209,
+            "avg": 0.03463686524822695
+        },
+        "http_req_waiting": {
+            "avg": 21.964513283687953,
+            "p(50)": 2.584459,
+            "p(95)": 307.700376,
+            "p(99)": 316.47755,
+            "max": 318.469167
+        },
+        "v3_replay_ms": {
+            "max": 0.952084,
+            "avg": 0.952084,
+            "p(50)": 0.952084,
+            "p(95)": 0.952084,
+            "p(99)": 0.952084
+        },
+        "http_reqs": {
+            "count": 141,
+            "rate": 7.8249001341570805
+        },
+        "v3_5xx": {
+            "fails": 46,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.001": false
+            },
+            "value": 0
+        }
+    }
+}
