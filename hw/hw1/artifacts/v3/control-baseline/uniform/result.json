@@ -1,0 +1,12 @@
+{
+  "stage": "control-baseline",
+  "mode": "uniform",
+  "rate": 20,
+  "seconds": 60,
+  "seed": null,
+  "scenario": "storm",
+  "profile_exit": 0,
+  "k6_exit": 0,
+  "invariants_exit": 0,
+  "trace_count": 0
+}

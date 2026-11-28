@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 3ddfef336e68eede6089b3b84f6e3b2290cc800b
+Type: cpu
+Time: 2026-11-27 10:59:57 MSK
+Duration: 20s, Total samples = 1.94s ( 9.70%)
+Showing nodes accounting for 1.07s, 55.15% of 1.94s total
+Showing top 30 nodes out of 546
+      flat  flat%   sum%        cum   cum%
+     0.49s 25.26% 25.26%      0.49s 25.26%  internal/runtime/syscall/linux.Syscall6
+     0.05s  2.58% 27.84%      0.22s 11.34%  github.com/jackc/pgx/v5.(*baseRows).Scan
+     0.05s  2.58% 30.41%      0.05s  2.58%  runtime.nanotime (inline)
+     0.04s  2.06% 32.47%      0.04s  2.06%  runtime.futex
+     0.03s  1.55% 34.02%      0.04s  2.06%  runtime.gcmarknewobject
+     0.03s  1.55% 35.57%      0.07s  3.61%  runtime.slicebytetostring
+     0.02s  1.03% 36.60%      0.02s  1.03%  context.value
+     0.02s  1.03% 37.63%      0.05s  2.58%  github.com/jackc/pgx/v5/pgtype.(*Map).planScan
+     0.02s  1.03% 38.66%      0.14s  7.22%  github.com/jackc/pgx/v5/pgtype.(*scanPlanCodecSQLScanner).Scan
+     0.02s  1.03% 39.69%      0.02s  1.03%  github.com/jackc/pgx/v5/pgtype.UUIDCodec.PlanScan
+     0.02s  1.03% 40.72%      0.30s 15.46%  github.com/nikolaysavelev/soldout/internal/catalog/app.(*Service).SectorGeometry
+     0.02s  1.03% 41.75%      0.02s  1.03%  runtime.acquirem (inline)
+     0.02s  1.03% 42.78%      0.02s  1.03%  runtime.getGCMask (inline)
+     0.02s  1.03% 43.81%      0.04s  2.06%  runtime.mallocgcSmallNoScanSC5
+     0.02s  1.03% 44.85%      0.02s  1.03%  runtime.mapaccess2_fast64
+     0.02s  1.03% 45.88%      0.04s  2.06%  runtime.mapassign_fast64
+     0.02s  1.03% 46.91%      0.02s  1.03%  runtime.pageIndexOf
+     0.02s  1.03% 47.94%      0.03s  1.55%  runtime.tryDeferToSpanScan
+     0.02s  1.03% 48.97%      0.04s  2.06%  runtime.typePointers.next
+     0.02s  1.03% 50.00%      0.02s  1.03%  time.now
+     0.01s  0.52% 50.52%      0.01s  0.52%  context.(*cancelCtx).Done
+     0.01s  0.52% 51.03%      0.01s  0.52%  context.(*cancelCtx).propagateCancel
+     0.01s  0.52% 51.55%      0.01s  0.52%  encoding/hex.Encode (inline)
+     0.01s  0.52% 52.06%      0.01s  0.52%  encoding/json/internal/jsonwire.ConsumeSimpleString (inline)
+     0.01s  0.52% 52.58%      0.02s  1.03%  encoding/json/v2.makeStringArshaler.func2
+     0.01s  0.52% 53.09%      0.01s  0.52%  fmt.(*pp).handleMethods
+     0.01s  0.52% 53.61%      0.01s  0.52%  github.com/go-chi/chi/v5.(*node).findRoute
+     0.01s  0.52% 54.12%      0.01s  0.52%  github.com/go-chi/chi/v5/middleware.realIP
+     0.01s  0.52% 54.64%      0.41s 21.13%  github.com/jackc/pgx/v5.(*Conn).Query
+     0.01s  0.52% 55.15%      0.07s  3.61%  github.com/jackc/pgx/v5/multitracer.(*Tracer).TraceQueryEnd

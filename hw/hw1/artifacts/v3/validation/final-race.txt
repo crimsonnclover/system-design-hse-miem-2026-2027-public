@@ -1,0 +1,7 @@
+ok  	github.com/nikolaysavelev/soldout/internal/booking/adapters/http	(cached)
+ok  	github.com/nikolaysavelev/soldout/internal/booking/adapters/pg	(cached)
+?   	github.com/nikolaysavelev/soldout/internal/booking/api	[no test files]
+ok  	github.com/nikolaysavelev/soldout/internal/booking/app	(cached)
+ok  	github.com/nikolaysavelev/soldout/internal/booking/domain	(cached)
+ok  	github.com/nikolaysavelev/soldout/internal/catalog/app	(cached)
+ok  	github.com/nikolaysavelev/soldout/tools/invariant-checker	(cached)

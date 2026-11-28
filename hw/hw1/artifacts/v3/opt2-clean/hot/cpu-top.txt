@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 3ba57152ca67977138b5b75d7a5b59c25fa4e874
+Type: cpu
+Time: 2026-11-27 20:33:16 MSK
+Duration: 20s, Total samples = 1.75s ( 8.75%)
+Showing nodes accounting for 1s, 57.14% of 1.75s total
+Showing top 30 nodes out of 490
+      flat  flat%   sum%        cum   cum%
+     0.55s 31.43% 31.43%      0.55s 31.43%  internal/runtime/syscall/linux.Syscall6
+     0.04s  2.29% 33.71%      0.04s  2.29%  runtime.nanotime (inline)
+     0.03s  1.71% 35.43%      0.08s  4.57%  github.com/jackc/pgx/v5/pgtype.(*encodePlanArrayCodecBinary).Encode
+     0.03s  1.71% 37.14%      0.06s  3.43%  regexp.(*Regexp).tryBacktrack
+     0.03s  1.71% 38.86%      0.03s  1.71%  runtime.futex
+     0.02s  1.14% 40.00%      0.02s  1.14%  google.golang.org/protobuf/internal/impl.(*MessageInfo).sizePointerSlow
+     0.02s  1.14% 41.14%      0.02s  1.14%  runtime.(*mheap).allocNeedsZero
+     0.02s  1.14% 42.29%      0.02s  1.14%  runtime.memmove
+     0.02s  1.14% 43.43%      0.13s  7.43%  runtime.netpoll
+     0.02s  1.14% 44.57%      0.02s  1.14%  runtime.releaseSudog
+     0.02s  1.14% 45.71%      0.02s  1.14%  runtime.releasem
+     0.02s  1.14% 46.86%      0.04s  2.29%  time.Now
+     0.01s  0.57% 47.43%      0.02s  1.14%  context.AfterFunc.func1
+     0.01s  0.57% 48.00%      0.01s  0.57%  context.parentCancelCtx
+     0.01s  0.57% 48.57%      0.03s  1.71%  context.value
+     0.01s  0.57% 49.14%      0.01s  0.57%  encoding/json/jsontext.(*state).reset
+     0.01s  0.57% 49.71%      0.03s  1.71%  fmt.(*pp).doPrintf
+     0.01s  0.57% 50.29%      0.02s  1.14%  fmt.(*pp).printArg
+     0.01s  0.57% 50.86%      0.01s  0.57%  github.com/cespare/xxhash/v2.(*Digest).Write
+     0.01s  0.57% 51.43%      0.01s  0.57%  github.com/felixge/httpsnoop.(*rwState).doHeader
+     0.01s  0.57% 52.00%      0.39s 22.29%  github.com/jackc/pgx/v5.(*Conn).exec
+     0.01s  0.57% 52.57%      0.01s  0.57%  github.com/jackc/pgx/v5.(*ExtendedQueryBuilder).reset
+     0.01s  0.57% 53.14%      0.02s  1.14%  github.com/jackc/pgx/v5.(*baseRows).Scan
+     0.01s  0.57% 53.71%      0.06s  3.43%  github.com/jackc/pgx/v5.(*dbTx).Commit
+     0.01s  0.57% 54.29%      0.17s  9.71%  github.com/jackc/pgx/v5.(*dbTx).Query
+     0.01s  0.57% 54.86%      0.03s  1.71%  github.com/jackc/pgx/v5/multitracer.(*Tracer).TraceAcquireStart
+     0.01s  0.57% 55.43%      0.03s  1.71%  github.com/jackc/pgx/v5/pgconn.(*MultiResultReader).receiveMessage
+     0.01s  0.57% 56.00%      0.03s  1.71%  github.com/jackc/pgx/v5/pgconn/ctxwatch.(*ContextWatcher).Unwatch
+     0.01s  0.57% 56.57%      0.01s  0.57%  github.com/jackc/pgx/v5/pgproto3.(*ReadyForQuery).Decode
+     0.01s  0.57% 57.14%      0.16s  9.14%  github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next

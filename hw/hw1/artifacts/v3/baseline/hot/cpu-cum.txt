@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 3ddfef336e68eede6089b3b84f6e3b2290cc800b
+Type: cpu
+Time: 2026-11-27 10:57:34 MSK
+Duration: 20s, Total samples = 1.89s ( 9.45%)
+Showing nodes accounting for 0.63s, 33.33% of 1.89s total
+Showing top 30 nodes out of 485
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      1.26s 66.67%  net/http.(*conn).serve
+     0.01s  0.53%  0.53%      1.18s 62.43%  go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp.(*middleware).serveHTTP
+         0     0%  0.53%      1.18s 62.43%  go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp.NewMiddleware.func2.1
+         0     0%  0.53%      1.18s 62.43%  net/http.HandlerFunc.ServeHTTP
+         0     0%  0.53%      1.18s 62.43%  net/http.serverHandler.ServeHTTP
+         0     0%  0.53%      1.15s 60.85%  github.com/go-chi/chi/v5.(*Mux).ServeHTTP
+         0     0%  0.53%      1.15s 60.85%  github.com/go-chi/chi/v5/middleware.RequestID.func1
+         0     0%  0.53%      1.14s 60.32%  github.com/go-chi/chi/v5/middleware.RealIP.func1
+         0     0%  0.53%      1.14s 60.32%  github.com/nikolaysavelev/soldout/internal/platform/httpx.WithLogger.func1.1
+         0     0%  0.53%      1.14s 60.32%  github.com/nikolaysavelev/soldout/internal/platform/otel.NameByRoute.func1
+         0     0%  0.53%      1.13s 59.79%  github.com/go-chi/chi/v5.(*ChainHandler).ServeHTTP
+         0     0%  0.53%      1.13s 59.79%  github.com/go-chi/chi/v5.(*Mux).routeHTTP
+         0     0%  0.53%      1.13s 59.79%  github.com/nikolaysavelev/soldout/internal/platform/httpx.Instrument.1.1
+         0     0%  0.53%      1.13s 59.79%  github.com/nikolaysavelev/soldout/internal/platform/httpx.Recover.func1
+         0     0%  0.53%      1.10s 58.20%  github.com/nikolaysavelev/soldout/internal/platform/httpx.Timeout.1.1
+         0     0%  0.53%      0.71s 37.57%  github.com/nikolaysavelev/soldout/internal/booking/adapters/http.(*Handler).createGroupHold
+         0     0%  0.53%      0.69s 36.51%  github.com/nikolaysavelev/soldout/internal/booking/app.(*Service).CreateGroupHold
+         0     0%  0.53%      0.62s 32.80%  github.com/nikolaysavelev/soldout/internal/platform/db.WithTx
+     0.60s 31.75% 32.28%      0.60s 31.75%  internal/runtime/syscall/linux.Syscall6
+         0     0% 32.28%      0.54s 28.57%  internal/poll.ignoringEINTRIO (inline)
+         0     0% 32.28%      0.54s 28.57%  syscall.Syscall
+         0     0% 32.28%      0.50s 26.46%  syscall.RawSyscall6
+         0     0% 32.28%      0.47s 24.87%  github.com/jackc/pgx/v5.(*Conn).Exec
+         0     0% 32.28%      0.43s 22.75%  github.com/jackc/pgx/v5/pgconn.(*PgConn).ExecStatement
+         0     0% 32.28%      0.42s 22.22%  github.com/jackc/pgx/v5.(*Conn).exec
+         0     0% 32.28%      0.41s 21.69%  github.com/jackc/pgx/v5/pgconn.(*PgConn).execExtendedSuffix
+     0.02s  1.06% 33.33%      0.41s 21.69%  github.com/jackc/pgx/v5/pgconn.(*PgConn).flushWithPotentialWriteReadDeadlock
+         0     0% 33.33%      0.41s 21.69%  internal/poll.(*FD).Write
+         0     0% 33.33%      0.41s 21.69%  net.(*conn).Write
+         0     0% 33.33%      0.41s 21.69%  net.(*netFD).Write

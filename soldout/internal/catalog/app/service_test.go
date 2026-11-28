@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"errors"
 	"log/slog"
 	"sync"
 	"sync/atomic"
@@ -101,5 +102,68 @@ func TestSectorSeatMap_SingleflightOnMiss(t *testing.T) {
 	time.Sleep(60 * time.Millisecond) // фоновое обновление: rebuild → Set(v=3) — версия из «БД» не изменилась, CAS принимает
 	if n := repo.calls.Load(); n != 2 {
 		t.Fatalf("ожидалось одно фоновое обновление (2 запроса к БД всего), получено %d", n)
+	}
+}
+
+// Отдельный репозиторий проверяет конкурентный доступ и отсутствие кэширования ошибок.
+type geometryRepo struct {
+	Repository
+	reads  atomic.Int64
+	fail   atomic.Bool
+	sector domain.Sector
+}
+
+func (r *geometryRepo) GetSector(context.Context, uuid.UUID) (domain.Sector, error) {
+	if r.fail.Load() {
+		return domain.Sector{}, api.ErrSectorNotFound
+	}
+	return r.sector, nil
+}
+func (r *geometryRepo) SeatsBySector(context.Context, uuid.UUID) ([]domain.Seat, error) {
+	r.reads.Add(1)
+	time.Sleep(10 * time.Millisecond)
+	return []domain.Seat{{ID: 1, SectorID: r.sector.ID, VenueID: r.sector.VenueID, RowNo: 1, SeatNo: 1}}, nil
+}
+func TestSectorGeometryConcurrentAndIsolated(t *testing.T) {
+	repo := &geometryRepo{sector: domain.Sector{ID: uuid.New(), VenueID: uuid.New(), Kind: api.SectorSeated}}
+	svc := New(repo, nil, Options{}, nil, slog.Default())
+	var wg sync.WaitGroup
+	for i := 0; i < 50; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			g, err := svc.SectorGeometry(context.Background(), repo.sector.ID)
+			if err != nil || len(g.Seats) != 1 {
+				t.Errorf("геометрия: %+v %v", g, err)
+				return
+			}
+			if g.Seats[0].ID != 1 || g.VenueID != repo.sector.VenueID {
+				t.Error("изменён общий кэш")
+			}
+			g.Seats[0].ID = 999
+		}()
+	}
+	wg.Wait()
+	if n := repo.reads.Load(); n != 1 {
+		t.Fatalf("ожидалось одно чтение, получено %d", n)
+	}
+	g, err := svc.SectorGeometry(context.Background(), repo.sector.ID)
+	if err != nil || g.Seats[0].ID != 1 {
+		t.Fatalf("кэш повреждён: %+v %v", g, err)
+	}
+}
+func TestSectorGeometryDoesNotCacheFailure(t *testing.T) {
+	repo := &geometryRepo{sector: domain.Sector{ID: uuid.New()}}
+	repo.fail.Store(true)
+	svc := New(repo, nil, Options{}, nil, slog.Default())
+	if _, err := svc.SectorGeometry(context.Background(), repo.sector.ID); !errors.Is(err, api.ErrSectorNotFound) {
+		t.Fatal(err)
+	}
+	repo.fail.Store(false)
+	if _, err := svc.SectorGeometry(context.Background(), repo.sector.ID); err != nil {
+		t.Fatal(err)
+	}
+	if repo.reads.Load() != 1 {
+		t.Fatal("ошибка не должна сохраняться в кэше")
 	}
 }

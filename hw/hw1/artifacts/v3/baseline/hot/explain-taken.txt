@@ -1,0 +1,20 @@
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Only Scan using holds_taken_uidx on holds  (cost=133.81..165.31 rows=10 width=8) (actual time=0.152..0.338 rows=843 loops=1)
+   Index Cond: ((event_id = '10000000-0000-4000-8000-000000000001'::uuid) AND (seat_id = ANY ((InitPlan 1).col1)))
+   Heap Fetches: 493
+   Buffers: shared hit=187
+   InitPlan 1
+     ->  Bitmap Heap Scan on seats  (cost=32.04..133.53 rows=1000 width=8) (actual time=0.037..0.085 rows=1000 loops=1)
+           Recheck Cond: (sector_id = '30000000-0000-4000-8000-0000000003e9'::uuid)
+           Heap Blocks: exact=8
+           Buffers: shared hit=14
+           ->  Bitmap Index Scan on seats_sector_id_row_no_seat_no_key  (cost=0.00..31.79 rows=1000 width=0) (actual time=0.030..0.030 rows=1000 loops=1)
+                 Index Cond: (sector_id = '30000000-0000-4000-8000-0000000003e9'::uuid)
+                 Buffers: shared hit=6
+ Planning:
+   Buffers: shared hit=284
+ Planning Time: 0.704 ms
+ Execution Time: 0.386 ms
+(16 rows)
+

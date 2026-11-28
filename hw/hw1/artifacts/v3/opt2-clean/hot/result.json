@@ -1,0 +1,12 @@
+{
+  "stage": "opt2-clean",
+  "mode": "hot",
+  "rate": 20,
+  "seconds": 60,
+  "seed": 101,
+  "scenario": "v3",
+  "profile_exit": 0,
+  "k6_exit": 0,
+  "invariants_exit": 0,
+  "trace_count": 1500
+}

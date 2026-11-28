@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 3ddfef336e68eede6089b3b84f6e3b2290cc800b
+Type: cpu
+Time: 2026-11-27 10:57:34 MSK
+Duration: 20s, Total samples = 1.89s ( 9.45%)
+Showing nodes accounting for 1.19s, 62.96% of 1.89s total
+Showing top 30 nodes out of 485
+      flat  flat%   sum%        cum   cum%
+     0.60s 31.75% 31.75%      0.60s 31.75%  internal/runtime/syscall/linux.Syscall6
+     0.04s  2.12% 33.86%      0.04s  2.12%  runtime.futex
+     0.04s  2.12% 35.98%      0.04s  2.12%  runtime.typePointers.next
+     0.03s  1.59% 37.57%      0.03s  1.59%  runtime.gcmarknewobject
+     0.03s  1.59% 39.15%      0.06s  3.17%  runtime.mallocgcSmallNoScanSC3
+     0.03s  1.59% 40.74%      0.03s  1.59%  runtime.memclrNoHeapPointers
+     0.03s  1.59% 42.33%      0.03s  1.59%  runtime.nanotime
+     0.03s  1.59% 43.92%      0.03s  1.59%  runtime.scanObjectsSmall
+     0.02s  1.06% 44.97%      0.02s  1.06%  context.value
+     0.02s  1.06% 46.03%      0.19s 10.05%  github.com/jackc/pgx/v5.(*baseRows).Scan
+     0.02s  1.06% 47.09%      0.15s  7.94%  github.com/jackc/pgx/v5.(*dbTx).Query
+     0.02s  1.06% 48.15%      0.41s 21.69%  github.com/jackc/pgx/v5/pgconn.(*PgConn).flushWithPotentialWriteReadDeadlock
+     0.02s  1.06% 49.21%      0.15s  7.94%  github.com/jackc/pgx/v5/pgproto3.(*Frontend).Receive
+     0.02s  1.06% 50.26%      0.05s  2.65%  github.com/nikolaysavelev/soldout/internal/booking/domain.AdjacentWindows
+     0.02s  1.06% 51.32%      0.27s 14.29%  github.com/nikolaysavelev/soldout/internal/catalog/adapters/pg.(*Repo).SeatsBySector
+     0.02s  1.06% 52.38%      0.02s  1.06%  github.com/prometheus/client_golang/prometheus.(*histogram).findBucket
+     0.02s  1.06% 53.44%      0.02s  1.06%  internal/runtime/maps.memHash64AES
+     0.02s  1.06% 54.50%      0.02s  1.06%  runtime.mallocgcSmallNoScanSC5
+     0.02s  1.06% 55.56%      0.03s  1.59%  runtime.mapaccess2_fast64
+     0.02s  1.06% 56.61%      0.02s  1.06%  runtime.releasem (inline)
+     0.02s  1.06% 57.67%      0.05s  2.65%  runtime.slicebytetostring
+     0.02s  1.06% 58.73%      0.02s  1.06%  runtime.unlock2
+     0.01s  0.53% 59.26%      0.01s  0.53%  context.(*valueCtx).Done
+     0.01s  0.53% 59.79%      0.05s  2.65%  context.AfterFunc.func1
+     0.01s  0.53% 60.32%      0.01s  0.53%  encoding/hex.Encode (inline)
+     0.01s  0.53% 60.85%      0.01s  0.53%  encoding/json/v2.makeMethodArshaler.func1.1
+     0.01s  0.53% 61.38%      0.01s  0.53%  fmt.(*fmt).pad
+     0.01s  0.53% 61.90%      0.04s  2.12%  fmt.(*pp).doPrintf
+     0.01s  0.53% 62.43%      0.01s  0.53%  github.com/jackc/pgx/v5.(*ExtendedQueryBuilder).reset
+     0.01s  0.53% 62.96%      0.16s  8.47%  github.com/jackc/pgx/v5/pgconn.(*PgConn).peekMessage

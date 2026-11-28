@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 7834fd0d825d4e3404a99b9ef8cde0aaee908574
+Type: cpu
+Time: 2026-11-27 20:15:25 MSK
+Duration: 20s, Total samples = 1.77s ( 8.85%)
+Showing nodes accounting for 1.35s, 76.27% of 1.77s total
+Showing top 30 nodes out of 478
+      flat  flat%   sum%        cum   cum%
+     0.76s 42.94% 42.94%      0.76s 42.94%  internal/runtime/syscall/linux.Syscall6
+     0.10s  5.65% 48.59%      0.10s  5.65%  runtime.futex
+     0.06s  3.39% 51.98%      0.06s  3.39%  runtime.nanotime (inline)
+     0.03s  1.69% 53.67%      0.03s  1.69%  runtime.mallocgcSmallScanNoHeaderSC6
+     0.03s  1.69% 55.37%      0.03s  1.69%  runtime.memclrNoHeapPointers
+     0.03s  1.69% 57.06%      0.04s  2.26%  runtime.typePointers.next
+     0.03s  1.69% 58.76%      0.03s  1.69%  time.now
+     0.02s  1.13% 59.89%      0.18s 10.17%  github.com/jackc/pgx/v5/pgconn/internal/bgreader.(*BGReader).Read
+     0.02s  1.13% 61.02%      0.02s  1.13%  github.com/jackc/pgx/v5/pgtype.(*encodePlanArrayCodecBinary).Encode
+     0.02s  1.13% 62.15%      0.02s  1.13%  internal/poll.runtime_pollReset
+     0.02s  1.13% 63.28%      0.02s  1.13%  internal/runtime/maps.(*groupsReference).group
+     0.02s  1.13% 64.41%      0.02s  1.13%  runtime.lock2
+     0.02s  1.13% 65.54%      0.02s  1.13%  runtime.mapaccess2_fast32
+     0.02s  1.13% 66.67%      0.02s  1.13%  runtime.memmove
+     0.02s  1.13% 67.80%      0.02s  1.13%  sync.(*Pool).Get
+     0.01s  0.56% 68.36%      0.01s  0.56%  context.(*valueCtx).Done
+     0.01s  0.56% 68.93%      0.01s  0.56%  context.AfterFunc
+     0.01s  0.56% 69.49%      0.03s  1.69%  context.WithDeadlineCause
+     0.01s  0.56% 70.06%      0.01s  0.56%  context.WithValue
+     0.01s  0.56% 70.62%      0.01s  0.56%  context.removeChild
+     0.01s  0.56% 71.19%      0.03s  1.69%  fmt.errorf
+     0.01s  0.56% 71.75%      0.01s  0.56%  github.com/exaring/otelpgx.(*Tracer).recordOperationDuration
+     0.01s  0.56% 72.32%      0.33s 18.64%  github.com/jackc/pgx/v5.(*Conn).Query
+     0.01s  0.56% 72.88%      0.37s 20.90%  github.com/jackc/pgx/v5/pgconn.(*PgConn).flushWithPotentialWriteReadDeadlock
+     0.01s  0.56% 73.45%      0.19s 10.73%  github.com/jackc/pgx/v5/pgconn.(*ResultReader).receiveMessage
+     0.01s  0.56% 74.01%      0.01s  0.56%  github.com/jackc/pgx/v5/pgproto3.(*DataRow).Decode
+     0.01s  0.56% 74.58%      0.21s 11.86%  github.com/jackc/pgx/v5/pgproto3.(*Frontend).Receive
+     0.01s  0.56% 75.14%      0.19s 10.73%  github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next
+     0.01s  0.56% 75.71%      0.01s  0.56%  github.com/jackc/pgx/v5/pgtype.(*wrapInt64EncodePlan).Encode
+     0.01s  0.56% 76.27%      0.01s  0.56%  github.com/jackc/pgx/v5/pgtype.TryFindUnderlyingTypeScanPlan

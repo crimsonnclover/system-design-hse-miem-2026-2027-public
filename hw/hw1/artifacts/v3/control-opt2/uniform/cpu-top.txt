@@ -1,0 +1,38 @@
+File: soldout
+Build ID: 3ba57152ca67977138b5b75d7a5b59c25fa4e874
+Type: cpu
+Time: 2026-11-27 20:56:21 MSK
+Duration: 20s, Total samples = 1.18s ( 5.90%)
+Showing nodes accounting for 0.77s, 65.25% of 1.18s total
+Showing top 30 nodes out of 421
+      flat  flat%   sum%        cum   cum%
+     0.33s 27.97% 27.97%      0.33s 27.97%  internal/runtime/syscall/linux.Syscall6
+     0.03s  2.54% 30.51%      0.03s  2.54%  go.opentelemetry.io/otel/trace.NewSpanStartConfig
+     0.03s  2.54% 33.05%      0.04s  3.39%  time.now
+     0.02s  1.69% 34.75%      0.02s  1.69%  github.com/jackc/pgx/v5/pgtype.encodePlanUUIDCodecBinaryUUIDValuer.Encode
+     0.02s  1.69% 36.44%      0.02s  1.69%  google.golang.org/protobuf/internal/impl.appendInt64
+     0.02s  1.69% 38.14%      0.02s  1.69%  internal/sync.(*HashTrieMap[go.shape.interface {},go.shape.interface {}]).Load
+     0.02s  1.69% 39.83%      0.02s  1.69%  runtime.(*mspan).writeHeapBitsSmall
+     0.02s  1.69% 41.53%      0.02s  1.69%  runtime.futex
+     0.02s  1.69% 43.22%      0.02s  1.69%  runtime.getMCache (inline)
+     0.02s  1.69% 44.92%      0.02s  1.69%  runtime.memmove
+     0.02s  1.69% 46.61%      0.02s  1.69%  runtime.nanotime (inline)
+     0.02s  1.69% 48.31%      0.03s  2.54%  runtime.pcvalue
+     0.02s  1.69% 50.00%      0.02s  1.69%  runtime.tryDeferToSpanScan
+     0.02s  1.69% 51.69%      0.02s  1.69%  runtime.typedmemmove
+     0.01s  0.85% 52.54%      0.03s  2.54%  bufio.(*Reader).ReadByte
+     0.01s  0.85% 53.39%      0.01s  0.85%  bufio.(*Reader).ReadLine
+     0.01s  0.85% 54.24%      0.05s  4.24%  context.WithDeadlineCause
+     0.01s  0.85% 55.08%      0.01s  0.85%  context.removeChild
+     0.01s  0.85% 55.93%      0.01s  0.85%  encoding/json/internal/jsonflags.Flags.Get
+     0.01s  0.85% 56.78%      0.03s  2.54%  encoding/json/v2.lookupArshaler
+     0.01s  0.85% 57.63%      0.01s  0.85%  errors.(*errorString).Error
+     0.01s  0.85% 58.47%      0.02s  1.69%  github.com/felixge/httpsnoop.Wrap
+     0.01s  0.85% 59.32%      0.58s 49.15%  github.com/go-chi/chi/v5/middleware.RequestID.func1
+     0.01s  0.85% 60.17%      0.18s 15.25%  github.com/jackc/pgx/v5.(*Conn).Query
+     0.01s  0.85% 61.02%      0.02s  1.69%  github.com/jackc/pgx/v5/pgconn.(*MultiResultReader).NextResult
+     0.01s  0.85% 61.86%      0.04s  3.39%  github.com/jackc/pgx/v5/pgconn.(*PgConn).receiveMessage
+     0.01s  0.85% 62.71%      0.01s  0.85%  github.com/jackc/pgx/v5/pgtype.TryWrapBuiltinTypeScanPlan
+     0.01s  0.85% 63.56%      0.02s  1.69%  github.com/jackc/pgx/v5/pgtype.codecScan
+     0.01s  0.85% 64.41%      0.01s  0.85%  github.com/jackc/pgx/v5/pgtype.scanPlanTextAnyToUUIDScanner.Scan
+     0.01s  0.85% 65.25%      0.12s 10.17%  github.com/nikolaysavelev/soldout/internal/booking/app.(*Service).CreateHold.func1

@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"slices"
 	"time"
 
 	"sync"
@@ -67,14 +68,16 @@ type Options struct {
 
 // Service — реализация api.Service.
 type Service struct {
-	repo    Repository
-	cache   Cache
-	opts    Options
-	cm      CacheMetrics
-	logger  *slog.Logger
-	sf      singleflight.Group
-	seats   sync.Map // sectorID → []domain.Seat: то же для сборки карты (1 000 строк не читаются из БД на каждый промах)
-	refresh singleflight.Group
+	repo           Repository
+	cache          Cache
+	opts           Options
+	cm             CacheMetrics
+	logger         *slog.Logger
+	sf             singleflight.Group
+	seats          sync.Map // sectorID → []domain.Seat: то же для сборки карты (1 000 строк не читаются из БД на каждый промах)
+	refresh        singleflight.Group
+	geometry       sync.Map // sectorID → api.SectorGeometry: только неизменяемая геометрия для V3
+	geometryFlight singleflight.Group
 }
 
 // New собирает сервис. cache может быть nil (без кэша).
@@ -123,6 +126,38 @@ func (s *Service) GetSeat(ctx context.Context, seatID int64) (api.Seat, error) {
 		return api.Seat{}, err
 	}
 	return seat.ToAPI(), nil
+}
+
+// SectorGeometry кэширует неизменяемую планировку для V3; занятость всегда проверяет booking.
+// Возвращаем копию среза: вызывающий модуль не может изменить общий кэш.
+func (s *Service) SectorGeometry(ctx context.Context, sectorID uuid.UUID) (api.SectorGeometry, error) {
+	clone := func(g api.SectorGeometry) api.SectorGeometry { g.Seats = slices.Clone(g.Seats); return g }
+	if cached, ok := s.geometry.Load(sectorID); ok {
+		return clone(cached.(api.SectorGeometry)), nil
+	}
+	value, err, _ := s.geometryFlight.Do(sectorID.String(), func() (any, error) {
+		if cached, ok := s.geometry.Load(sectorID); ok {
+			return cached, nil
+		}
+		sec, err := s.repo.GetSector(ctx, sectorID)
+		if err != nil {
+			return nil, err
+		}
+		seats, err := s.repo.SeatsBySector(ctx, sectorID)
+		if err != nil {
+			return nil, err
+		}
+		out := api.SectorGeometry{ID: sec.ID, VenueID: sec.VenueID, Kind: sec.Kind, Seats: make([]api.Seat, 0, len(seats))}
+		for _, seat := range seats {
+			out.Seats = append(out.Seats, seat.ToAPI())
+		}
+		s.geometry.Store(sectorID, out)
+		return out, nil
+	})
+	if err != nil {
+		return api.SectorGeometry{}, err
+	}
+	return clone(value.(api.SectorGeometry)), nil
 }
 
 // SeatMap — сводка по секторам из проекции (один GROUP BY вместо 40 000 строк).

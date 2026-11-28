@@ -1,0 +1,23 @@
+                                                                              QUERY PLAN                                                                               
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on holds  (cost=146.45..159.90 rows=10 width=8) (actual time=0.181..0.220 rows=209 loops=1)
+   Recheck Cond: ((event_id = '10000000-0000-4000-8000-000000000001'::uuid) AND (seat_id = ANY ((InitPlan 1).col1)) AND (status = ANY ('{active,confirmed}'::text[])))
+   Heap Blocks: exact=13
+   Buffers: shared hit=30
+   InitPlan 1
+     ->  Bitmap Heap Scan on seats  (cost=32.04..133.53 rows=1000 width=8) (actual time=0.037..0.086 rows=1000 loops=1)
+           Recheck Cond: (sector_id = '30000000-0000-4000-8000-0000000003e9'::uuid)
+           Heap Blocks: exact=8
+           Buffers: shared hit=14
+           ->  Bitmap Index Scan on seats_sector_id_row_no_seat_no_key  (cost=0.00..31.79 rows=1000 width=0) (actual time=0.030..0.030 rows=1000 loops=1)
+                 Index Cond: (sector_id = '30000000-0000-4000-8000-0000000003e9'::uuid)
+                 Buffers: shared hit=6
+   ->  Bitmap Index Scan on holds_taken_uidx  (cost=0.00..12.91 rows=10 width=0) (actual time=0.177..0.177 rows=209 loops=1)
+         Index Cond: ((event_id = '10000000-0000-4000-8000-000000000001'::uuid) AND (seat_id = ANY ((InitPlan 1).col1)))
+         Buffers: shared hit=17
+ Planning:
+   Buffers: shared hit=284
+ Planning Time: 0.695 ms
+ Execution Time: 0.255 ms
+(19 rows)
+

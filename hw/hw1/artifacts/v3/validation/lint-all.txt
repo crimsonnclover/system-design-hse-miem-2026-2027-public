@@ -1,0 +1,60 @@
+go vet ./...
+/Users/aleksey/go/bin/go-arch-lint check --output-color=false
+module: github.com/nikolaysavelev/soldout
+linters:
+   On | Base: component imports # always on
+   On | Advanced: vendor imports # switch 'allow.depOnAnyVendor = false' (or delete) to on
+  Off | Advanced: method calls and dependency injections # switch 'allow.deepScan = true' (or delete) to on
+
+OK - No warnings found
+lint-migrations: ok
+Unable to find image 'semgrep/semgrep:latest' locally
+latest: Pulling from semgrep/semgrep
+0aeae9e5c968: Pulling fs layer
+bd9ddc54bea9: Pulling fs layer
+29dc36f6775f: Pulling fs layer
+9516d42caa28: Pulling fs layer
+05ad2dbebe64: Pulling fs layer
+bc4a468497fb: Pulling fs layer
+4a1dca41a4de: Pulling fs layer
+6f32e847d730: Pulling fs layer
+e7d7aec27d7c: Pulling fs layer
+1b64bc851c2c: Pulling fs layer
+6cdbb934a1d3: Pulling fs layer
+65c97981f956: Pulling fs layer
+757780e036dd: Pulling fs layer
+5da7a190bc88: Pulling fs layer
+c7012045cf26: Pulling fs layer
+4a1dca41a4de: Download complete
+bd9ddc54bea9: Download complete
+29dc36f6775f: Download complete
+5da7a190bc88: Download complete
+757780e036dd: Download complete
+05ad2dbebe64: Download complete
+bc4a468497fb: Download complete
+c7012045cf26: Download complete
+65c97981f956: Download complete
+0aeae9e5c968: Download complete
+bc4a468497fb: Pull complete
+0aeae9e5c968: Pull complete
+9516d42caa28: Download complete
+1b64bc851c2c: Download complete
+6cdbb934a1d3: Download complete
+5da7a190bc88: Pull complete
+6cdbb934a1d3: Pull complete
+bd9ddc54bea9: Pull complete
+9516d42caa28: Pull complete
+6f32e847d730: Download complete
+6f32e847d730: Pull complete
+e7d7aec27d7c: Download complete
+e7d7aec27d7c: Pull complete
+4a1dca41a4de: Pull complete
+29dc36f6775f: Pull complete
+757780e036dd: Pull complete
+05ad2dbebe64: Pull complete
+c7012045cf26: Pull complete
+65c97981f956: Pull complete
+1b64bc851c2c: Pull complete
+Digest: sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1
+Status: Downloaded newer image for semgrep/semgrep:latest
+lint-semgrep: ok (3 файлов)

@@ -1,0 +1,110 @@
+calls,total_exec_time,mean_exec_time,rows,query
+6982,2070.441921,0.2965399485820691,6982,"/* catalog.bump_sector_version */
+			INSERT INTO catalog_sector_version (event_id, sector_id, version, updated_at) VALUES ($1, $2, $3, now())
+			ON CONFLICT (event_id, sector_id) DO UPDATE SET version = catalog_sector_version.version + $4, updated_at = now()
+			RETURNING version"
+1400,568.1692329999994,0.4058351664285716,1400000,"/* catalog.seats_by_sector */
+		SELECT s.id, s.sector_id, sec.venue_id, s.row_no, s.seat_no
+		FROM seats s JOIN sectors sec ON sec.id = s.sector_id
+		WHERE s.sector_id = $1
+		ORDER BY s.row_no, s.seat_no, s.id"
+3491,194.68366000000003,0.05576730449727874,3491,"/* booking.insert_hold */
+		INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7)"
+3491,185.18324699999988,0.053045902893153966,3491,"/* booking.insert_group_item */ INSERT INTO hold_group_items(group_id,hold_id,seat_no) VALUES($1,$2,$3)"
+2800,176.56541300000006,0.06305907607142855,499205,"/* booking.group_taken */ SELECT seat_id FROM holds WHERE event_id=$1 AND seat_id=ANY($2) AND status IN ($3,$4)"
+4533,147.85559899999993,0.03261760401500129,4533,"/* catalog.projection_upsert */
+			INSERT INTO catalog_seat_state (event_id, seat_id, sector_id, state, version, updated_at) VALUES ($1, $2, $3, $4, $5, now())
+			ON CONFLICT (event_id, seat_id) DO UPDATE SET state = EXCLUDED.state, version = EXCLUDED.version, updated_at = now()"
+3491,112.24416600000012,0.032152439415640145,3491,"/* booking.update_hold */ UPDATE holds SET status = $2, expires_at = $3 WHERE id = $1"
+6982,98.8853970000002,0.01416290418218276,6982,/* catalog.seat_sector */ SELECT sector_id FROM seats WHERE id = $1
+3703,67.62142500000004,0.018261254388333745,5575,"/* booking.holds_for_update */ SELECT id, event_id, seat_id, user_id, status, expires_at, created_at FROM holds WHERE id = ANY($1) ORDER BY id FOR UPDATE"
+1400,59.81906400000001,0.04272790285714288,1400,"/* queue.insert_admission */
+		INSERT INTO admissions (token, event_id, user_id, issued_at, expires_at) VALUES ($1, $2, $3, $4, $5)"
+1042,59.710276999999934,0.05730352879078694,1042,"/* booking.insert_order_item */ INSERT INTO order_items (order_id, hold_id) VALUES ($1, $2)"
+1400,49.482050000000015,0.03534432142857148,1400,"/* booking.insert_group */ INSERT INTO hold_groups(id,event_id,sector_id,user_id,count,row_no,first_seat_no,idempotency_key,created_at,expires_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)"
+1254,46.08984399999997,0.03675426156299843,1254,"/* booking.get_order */ SELECT o.id, o.event_id, o.user_id, o.status, o.amount::text, o.idempotency_key, o.created_at, o.updated_at,
+		coalesce(array_agg(oi.hold_id ORDER BY h.id) FILTER (WHERE oi.hold_id IS NOT NULL), $2),
+		coalesce(array_agg(h.seat_id ORDER BY h.id) FILTER (WHERE h.seat_id IS NOT NULL), $3)
+	FROM orders o
+	LEFT JOIN order_items oi ON oi.order_id = o.id
+	LEFT JOIN holds h ON h.id = oi.hold_id WHERE o.id = $1 GROUP BY o.id"
+2940,44.259557000000044,0.01505427108843537,354,"/* booking.find_group */
+ SELECT g.id,g.event_id,g.sector_id,g.user_id,g.count,g.row_no,g.first_seat_no,g.idempotency_key,g.created_at,g.expires_at,
+ h.id,h.event_id,h.seat_id,h.user_id,h.status,h.expires_at,h.created_at
+ FROM hold_groups g JOIN hold_group_items i ON i.group_id=g.id JOIN holds h ON h.id=i.hold_id
+ WHERE g.user_id=$1 AND g.idempotency_key=$2 ORDER BY i.seat_no"
+1042,35.121589999999976,0.033705940499040354,1042,"/* ticketing.insert */
+		INSERT INTO tickets (id, order_id, event_id, seat_id, code, issued_at) VALUES ($1, $2, $3, $4, $5, $6)
+		ON CONFLICT (order_id, seat_id) DO NOTHING"
+2449,33.80674900000002,0.013804307472437731,2449,/* catalog.projection_delete */ DELETE FROM catalog_seat_state WHERE event_id = $1 AND seat_id = $2
+3491,32.41531000000001,0.009285393869951305,3491,"SELECT $2 FROM ONLY ""public"".""seats"" x WHERE ""id"" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+3491,28.46640500000006,0.008154226582641096,3491,"SELECT $2 FROM ONLY ""public"".""hold_groups"" x WHERE ""id"" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+4533,26.970574999999933,0.005949829031546436,4533,"SELECT $2 FROM ONLY ""public"".""holds"" x WHERE ""id"" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+415,24.752500000000015,0.05964457831325297,415,"/* notifier.processed_insert */
+			INSERT INTO notifier.processed_events (event_id, consumer) VALUES ($1, $2)
+			ON CONFLICT DO NOTHING RETURNING $3"
+2800,24.752061000000037,0.008840021785714273,2800,"/* catalog.get_event */ SELECT id, name, venue_id, starts_at, sales_open_at, sales_state FROM events WHERE id = $1"
+5309,23.83650599999995,0.004489829723111692,5309,"SELECT $2 FROM ONLY ""public"".""events"" x WHERE ""id"" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+418,19.643010000000004,0.04699284688995216,418,"/* booking.list_user_orders */ SELECT o.id, o.event_id, o.user_id, o.status, o.amount::text, o.idempotency_key, o.created_at, o.updated_at,
+		coalesce(array_agg(oi.hold_id ORDER BY h.id) FILTER (WHERE oi.hold_id IS NOT NULL), $2),
+		coalesce(array_agg(h.seat_id ORDER BY h.id) FILTER (WHERE h.seat_id IS NOT NULL), $3)
+	FROM orders o
+	LEFT JOIN order_items oi ON oi.order_id = o.id
+	LEFT JOIN holds h ON h.id = oi.hold_id WHERE o.user_id = $1 GROUP BY o.id ORDER BY o.created_at DESC"
+415,19.352159,0.04663170843373493,415,"/* notifier.notification_insert */
+				INSERT INTO notifications (id, order_id, event_id, user_id, kind, payload, status, created_at, updated_at)
+				VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8)
+				ON CONFLICT (order_id, kind) DO NOTHING"
+413,19.09449700000002,0.046233648910411616,413,"/* notifier.notification_status */
+		UPDATE notifications SET status = $2, attempts = greatest(attempts, $3), updated_at = now() WHERE id = $1"
+418,18.624634000000007,0.04455654066985647,418,"/* booking.holds_in_open_orders */
+		SELECT EXISTS (
+			SELECT $2 FROM order_items oi JOIN orders o ON o.id = oi.order_id
+			WHERE oi.hold_id = ANY($1) AND o.status IN ($3, $4))"
+418,16.268102,0.03891890430622009,418,"/* booking.insert_order */
+		INSERT INTO orders (id, event_id, user_id, status, amount, idempotency_key, created_at, updated_at)
+		VALUES ($1, $2, $3, $4, $5::numeric, $6, $7, $8)"
+1400,15.481791999999974,0.011058422857142857,1400,"/* booking.count_user_holds */
+		SELECT count(*) FROM holds WHERE event_id = $1 AND user_id = $2 AND status IN ($3, $4)"
+418,13.90534600000001,0.03326637799043065,418,"/* payment.insert */
+		INSERT INTO payments (id, order_id, status, psp_ref, idempotency_key, created_at) VALUES ($1, $2, $3, $4, $5, $6)"
+836,11.721057999999983,0.014020404306220095,836,/* booking.lock_order */ SELECT id FROM orders WHERE id = $1 FOR UPDATE
+418,9.55492299999999,0.02285866746411482,418,"/* booking.update_order */ UPDATE orders SET status = $2, updated_at = $3 WHERE id = $1"
+1400,8.917580000000013,0.006369700000000001,1400,"/* catalog.get_sector */ SELECT id, venue_id, name, kind, capacity FROM sectors WHERE id = $1"
+1042,8.676815000000015,0.008327077735124765,1042,"SELECT $2 FROM ONLY ""public"".""orders"" x WHERE ""id"" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+418,8.261382999999997,0.019764074162679432,418,"/* outbox.insert */
+		INSERT INTO outbox (id, aggregatetype, aggregateid, type, payload, traceparent) VALUES ($1, $2, $3, $4, $5, $6)"
+3491,7.409188999999988,0.002122368662274414,3491,"/* booking.lock_seat */ SELECT pg_advisory_xact_lock(hashtext($1::text), $2::int)"
+418,6.7934619999999954,0.016252301435406697,0,"/* booking.get_order_by_key */ SELECT o.id, o.event_id, o.user_id, o.status, o.amount::text, o.idempotency_key, o.created_at, o.updated_at,
+		coalesce(array_agg(oi.hold_id ORDER BY h.id) FILTER (WHERE oi.hold_id IS NOT NULL), $2),
+		coalesce(array_agg(h.seat_id ORDER BY h.id) FILTER (WHERE h.seat_id IS NOT NULL), $3)
+	FROM orders o
+	LEFT JOIN order_items oi ON oi.order_id = o.id
+	LEFT JOIN holds h ON h.id = oi.hold_id WHERE o.idempotency_key = $1 GROUP BY o.id"
+415,6.704788999999998,0.01615611807228916,415,"/* notifier.notification_get */
+			SELECT id, order_id, coalesce(event_id, $3::uuid), user_id, kind, payload, status, created_at
+			FROM notifications WHERE order_id = $1 AND kind = $2"
+418,6.230514000000003,0.014905535885167479,1042,"/* ticketing.list_by_orders */
+		SELECT id, order_id, event_id, seat_id, code, issued_at FROM tickets WHERE order_id = ANY($1) ORDER BY issued_at, seat_id"
+418,5.242386999999997,0.012541595693779908,0,"/* payment.get_by_key */ SELECT id, order_id, status, coalesce(psp_ref, $2), idempotency_key, created_at FROM payments WHERE idempotency_key = $1 ORDER BY created_at DESC LIMIT $3"
+1400,4.917100000000002,0.0035122142857142865,1400,"/* booking.lock_user */ SELECT pg_advisory_xact_lock(hashtextextended($3 || $1::text || $4 || $2::text, $5))"
+12500,3.4563910000000306,0.0002765112799999994,0,begin
+12500,3.345795999999889,0.0002676636799999997,0,commit
+78,2.654035000000001,0.03402608974358974,415,"/* outbox.poll */
+		SELECT id, aggregatetype, aggregateid, type, payload, coalesce(traceparent, ''), created_at
+		FROM outbox ORDER BY created_at LIMIT $1"
+64,1.5566730000000002,0.024323015624999996,408,/* outbox.ack */ DELETE FROM outbox WHERE id = ANY($1)
+15,0.648746,0.04324973333333334,0,"/* booking.expire_orders */
+		UPDATE orders SET status = 'expired', updated_at = $1
+		WHERE status = 'pending' AND EXISTS (
+			SELECT 1 FROM order_items oi JOIN holds h ON h.id = oi.hold_id
+			WHERE oi.order_id = orders.id AND h.status = 'released')"
+15,0.408833,0.027255533333333335,15,/* booking.count_active_holds */ SELECT count(*) FROM holds WHERE status = 'active'
+15,0.206705,0.013780333333333334,15,/* notifier.outbox_backlog */ SELECT count(*) FROM outbox
+15,0.11537300000000002,0.007691533333333336,0,"/* booking.expire_holds_batch */
+		WITH batch AS (
+			SELECT id FROM holds WHERE status = 'active' AND expires_at <= $1
+			ORDER BY expires_at LIMIT $2 FOR UPDATE SKIP LOCKED)
+		UPDATE holds h SET status = 'released' FROM batch WHERE h.id = batch.id
+		RETURNING h.id, h.event_id, h.seat_id"

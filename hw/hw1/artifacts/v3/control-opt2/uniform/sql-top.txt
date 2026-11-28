@@ -1,0 +1,58 @@
+ calls | total_ms | mean_ms | rows  |                                                                        query                                                                         
+-------+----------+---------+-------+------------------------------------------------------------------------------------------------------------------------------------------------------
+   858 |   142.71 |  0.1663 |   858 | /* booking.insert_hold */                                                                                                                           +
+       |          |         |       |                 INSERT INTO holds (id, event_id, seat_id, user_id, status, expires_at, created_at)                                                  +
+       |          |         |       |                 VALUES ($1, $2, $3, $4, $5, $6, $7)
+   943 |   115.49 |  0.1225 |   943 | /* queue.insert_admission */                                                                                                                        +
+       |          |         |       |                 INSERT INTO admissions (token, event_id, user_id, issued_at, expires_at) VALUES ($1, $2, $3, $4, $5)
+   943 |    85.59 |  0.0908 |   943 | /* catalog.get_seat */                                                                                                                              +
+       |          |         |       |                 SELECT s.id, s.sector_id, sec.venue_id, s.row_no, s.seat_no                                                                         +
+       |          |         |       |                 FROM seats s JOIN sectors sec ON sec.id = s.sector_id                                                                               +
+       |          |         |       |                 WHERE s.id = $1
+  2079 |    57.50 |  0.0277 |  2079 | /* catalog.get_event */ SELECT id, name, venue_id, starts_at, sales_open_at, sales_state FROM events WHERE id = $1
+   858 |    45.97 |  0.0536 |   858 | /* catalog.projection_upsert */                                                                                                                     +
+       |          |         |       |                         INSERT INTO catalog_seat_state (event_id, seat_id, sector_id, state, version, updated_at) VALUES ($1, $2, $3, $4, $5, now())+
+       |          |         |       |                         ON CONFLICT (event_id, seat_id) DO UPDATE SET state = EXCLUDED.state, version = EXCLUDED.version, updated_at = now()
+   943 |    39.89 |  0.0423 |   943 | /* booking.count_user_holds */                                                                                                                      +
+       |          |         |       |                 SELECT count(*) FROM holds WHERE event_id = $1 AND user_id = $2 AND status IN ($3, $4)
+   858 |    36.97 |  0.0431 |   858 | /* catalog.bump_sector_version */                                                                                                                   +
+       |          |         |       |                         INSERT INTO catalog_sector_version (event_id, sector_id, version, updated_at) VALUES ($1, $2, $3, now())                    +
+       |          |         |       |                         ON CONFLICT (event_id, sector_id) DO UPDATE SET version = catalog_sector_version.version + $4, updated_at = now()           +
+       |          |         |       |                         RETURNING version
+  1801 |    28.02 |  0.0156 |  1801 | SELECT $2 FROM ONLY "public"."events" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x
+   943 |    22.58 |  0.0239 |   943 | /* booking.seat_sold */                                                                                                                             +
+       |          |         |       |                 SELECT EXISTS (SELECT $3 FROM holds WHERE event_id = $1 AND seat_id = $2 AND status = $4)
+   858 |    21.49 |  0.0250 |   858 | /* catalog.seat_sector */ SELECT sector_id FROM seats WHERE id = $1
+   858 |    20.86 |  0.0243 |   858 | SELECT $2 FROM ONLY "public"."seats" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x
+   193 |    17.16 |  0.0889 | 21299 | /* catalog.sector_states */ SELECT seat_id, state FROM catalog_seat_state WHERE event_id = $1 AND sector_id = $2
+   304 |    14.99 |  0.0493 |     0 | /* outbox.poll */                                                                                                                                   +
+       |          |         |       |                 SELECT id, aggregatetype, aggregateid, type, payload, coalesce(traceparent, ''), created_at                                         +
+       |          |         |       |                 FROM outbox ORDER BY created_at LIMIT $1
+   943 |     7.73 |  0.0082 |   943 | /* booking.lock_user */ SELECT pg_advisory_xact_lock(hashtextextended($3 || $1::text || $4 || $2::text, $5))
+   193 |     5.43 |  0.0281 |   193 | /* catalog.sector_version */ SELECT coalesce((SELECT version FROM catalog_sector_version WHERE event_id = $1 AND sector_id = $2), $3)
+   943 |     4.28 |  0.0045 |   943 | /* booking.lock_seat */ SELECT pg_advisory_xact_lock(hashtext($1::text), $2::int)
+   193 |     3.61 |  0.0187 |   193 | /* catalog.get_sector */ SELECT id, venue_id, name, kind, capacity FROM sectors WHERE id = $1
+     4 |     2.55 |  0.6387 |  4000 | /* catalog.seats_by_sector */                                                                                                                       +
+       |          |         |       |                 SELECT s.id, s.sector_id, sec.venue_id, s.row_no, s.seat_no                                                                         +
+       |          |         |       |                 FROM seats s JOIN sectors sec ON sec.id = s.sector_id                                                                               +
+       |          |         |       |                 WHERE s.sector_id = $1                                                                                                              +
+       |          |         |       |                 ORDER BY s.row_no, s.seat_no, s.id
+   193 |     2.41 |  0.0125 |     0 | /* catalog.snapshot */ SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+  1994 |     2.17 |  0.0011 |     0 | begin
+  1909 |     1.25 |  0.0007 |     0 | commit
+    12 |     0.49 |  0.0412 |    12 | /* booking.count_active_holds */ SELECT count(*) FROM holds WHERE status = 'active'
+    12 |     0.48 |  0.0400 |     0 | /* booking.expire_orders */                                                                                                                         +
+       |          |         |       |                 UPDATE orders SET status = 'expired', updated_at = $1                                                                               +
+       |          |         |       |                 WHERE status = 'pending' AND EXISTS (                                                                                               +
+       |          |         |       |                         SELECT 1 FROM order_items oi JOIN holds h ON h.id = oi.hold_id                                                              +
+       |          |         |       |                         WHERE oi.order_id = orders.id AND h.status = 'released')
+    12 |     0.19 |  0.0156 |     0 | /* booking.expire_holds_batch */                                                                                                                    +
+       |          |         |       |                 WITH batch AS (                                                                                                                     +
+       |          |         |       |                         SELECT id FROM holds WHERE status = 'active' AND expires_at <= $1                                                           +
+       |          |         |       |                         ORDER BY expires_at LIMIT $2 FOR UPDATE SKIP LOCKED)                                                                        +
+       |          |         |       |                 UPDATE holds h SET status = 'released' FROM batch WHERE h.id = batch.id                                                             +
+       |          |         |       |                 RETURNING h.id, h.event_id, h.seat_id
+    12 |     0.14 |  0.0117 |    12 | /* notifier.outbox_backlog */ SELECT count(*) FROM outbox
+    85 |     0.11 |  0.0013 |     0 | rollback
+(26 rows)
+
